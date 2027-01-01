@@ -1,0 +1,247 @@
+/* Hayat / 2027 */
+:root{--sans:manrope,system-ui,sans-serif;--serif:lora,Georgia,serif;--cardShadow:0 6px 28px #153f3810,0 1px 2px #153f3807;--edge:color-mix(in srgb,var(--line) 70%,transparent);--ice:color-mix(in srgb,var(--paper) 87%,transparent)}
+html[data-glass] body,html body{font:500 15px/1.5 var(--sans);background:var(--bg);color:var(--ink);margin:0;-webkit-font-smoothing:antialiased}
+html[data-glass=on] body{background:radial-gradient(ellipse at 75% 8%,var(--tint),transparent 55%),linear-gradient(110deg,var(--bg),color-mix(in srgb,var(--paper) 48%,var(--bg)));background-attachment:fixed}
+body:before,body:after{display:none!important}
+html body :is(input,textarea,select,button,h2,h3){font-family:var(--sans)}
+#app{--wrap:min(1200px,92%);--round:24px}
+#app button,dialog button{font-family:var(--sans);font-weight:650;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#app button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#app button:active{transform:scale(.97)}
+#app :is(.mast,.welcome,.totalsH,.datesH,.sectionTitle,.pageH,.footH) button{
+display:inline-flex;align-items:center;gap:8px;justify-content:center;padding:0;background:none;color:inherit;border:0;box-shadow:none;margin:0;min-height:0;font-size:14px;line-height:1.4;border-radius:14px;overflow:visible;letter-spacing:normal;transition:background .22s,color .22s,transform .22s}
+#app :is(.mast,.welcome,.totalsH,.datesH,.sectionTitle,.pageH,.footH) button:before,#app :is(.mast,.welcome,.totalsH,.datesH,.sectionTitle,.pageH,.footH) button:after{display:none}
+#app .lucide{width:19px;height:19px;flex-shrink:0;stroke-width:1.8;color:inherit}
+#app .mast{position:sticky;top:0;z-index:40;background:var(--paper);border-bottom:1px solid var(--edge);box-shadow:0 3px 22px #11372804}
+[data-glass=on] #app .mast,[data-glass=on] #app .routes{background:var(--ice);backdrop-filter:blur(26px) saturate(155%)}
+.mastIn,.layoutH{width:var(--wrap);margin:auto}
+.mastIn,.routes,.tools,.sectionTitle,.pageH,.footH,.calH{display:flex;align-items:center}
+.mastIn{height:82px;justify-content:space-between;gap:10px}
+#app button.logoH{gap:10px;text-align:left;color:var(--accent)}
+#app .logoH svg{width:42px;height:42px}
+#app .logoH span{font:650 28px/.99 var(--serif);letter-spacing:-1.25px;color:var(--ink)}
+#app .logoH small{display:block;font:750 9px/1.3 var(--sans);text-transform:uppercase;letter-spacing:1.35px;margin-top:6px;color:var(--soft)}
+#app .routes{gap:3px;background:transparent;backdrop-filter:none}
+#app .routes button{padding:12px 16px;color:var(--soft);border-radius:40px}
+#app .routes button[aria-current]{color:white;background:var(--accent);box-shadow:0 5px 14px color-mix(in srgb,var(--accent) 20%,transparent)}
+#app .routes button:not([aria-current]):hover,#app .tools button:hover,#app .datesH button:not([aria-pressed=true]):hover,#app .footH button:hover{background:var(--tint);color:var(--ink)}
+.tools{gap:5px}
+#app .tools .tool{width:38px;height:38px;border-radius:50%}
+#app .tools .account{background:var(--tint);font-size:13px;padding:10px 14px;margin-left:5px;border-radius:40px;min-height:40px}
+#app .account b{font-size:15px}
+#app .account .cloudIcon{width:16px}
+#app .mast button.syncChip{position:absolute;right:max(4%,calc((100% - 1200px)/2));background:var(--paper);border:1px solid var(--edge);font-size:11px;top:calc(100% - 8px);padding:3px 10px;box-shadow:var(--cardShadow)}
+#app .syncChip svg{width:14px;height:14px}
+.layoutH{padding:26px 0 45px}
+.welcome{isolation:isolate;position:relative;overflow:hidden;border-radius:30px;display:flex;align-items:center;justify-content:space-between;background:#edf3dc;color:#143f38;min-height:280px;box-shadow:var(--cardShadow)}
+#app .scenery,.atmosphere{position:absolute;right:0;bottom:0;height:100%;width:100%;z-index:-2}
+#app .scenery{width:auto;max-width:95%;min-width:70%}
+.atmosphere{z-index:-1;background:linear-gradient(92deg,#f9f4e3 4%,#f9f4e3 27%,#f9f4e3c7 36%,#f9f4e300 60%);box-shadow:inset 0 0 0 1px #ffffff57;border-radius:inherit}
+[data-shade=night] .welcome{background:#0d2f36;color:#fffaf0}
+[data-shade=night] .atmosphere{background:linear-gradient(90deg,#0d2f36 25%,transparent 70%),linear-gradient(0deg,#021c2333,#081a303b)}
+.intro{padding:36px 4%;max-width:62%;animation:liftH .7s both}
+#app .intro .when{font-weight:700;font-size:14px;gap:9px}
+#app .when svg:last-child{width:15px}
+#app .intro h1,#app .intro h1 button{display:block;text-align:left;font:550 clamp(34px,3.4vw,50px)/1.14 var(--serif);color:inherit;letter-spacing:-.046em;overflow-wrap:anywhere;max-width:100%;margin:20px 0}
+#app .intro h1 button{display:inline;margin:0;color:#13705a}
+[data-shade=night] #app .intro h1 button{color:#a2e1c9}
+#app .intro h1 button svg{width:16px;height:16px;margin-left:12px;vertical-align:middle;opacity:.7}
+.hij,.glassClock span{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:650}
+.glassClock{align-self:flex-end;margin:22px;display:grid;grid-template-columns:auto auto;gap:8px 18px;align-items:center;border-radius:19px;padding:15px 20px;background:#0b3038db;color:white;box-shadow:0 6px 18px #00282e1a;border:1px solid #ffffff47}
+[data-glass=on] .glassClock{background:linear-gradient(135deg,#133f43bd,#102e36aa);backdrop-filter:blur(18px) saturate(1.3)}
+.glassClock span,.glassClock strong{font-size:13px;font-variant-numeric:tabular-nums}
+#app .glassClock svg{width:15px;height:15px}
+#app .glassClock button{grid-column:1/-1;border-top:1px solid #fff4;border-radius:0;padding-top:9px;justify-content:space-between}
+#app .glassClock button span{color:#fff0bc}
+#app .glassClock button b{font-size:14px}
+@keyframes liftH{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes hoverH{to{transform:translate(16px,-6px)}}
+[data-motion=on] .flock{animation:hoverH 9s infinite alternate ease-in-out}
+[data-motion=on] .drift{animation:hoverH 16s infinite alternate-reverse ease-in-out}
+#app .totalsH,#app .cardH,#app .moduleH section:not(.wallet,.ridge,.main16,.studioNew),#app .moduleH .studioNew{
+ border-radius:var(--round);border:1px solid var(--edge);box-shadow:var(--cardShadow);background:var(--paper);min-width:0}
+[data-glass=on] #app .totalsH,[data-glass=on] #app .cardH{background:linear-gradient(130deg,var(--paper),var(--ice));border-top:1px solid #ffffff6b;backdrop-filter:blur(16px)}
+.totalsH{display:grid;grid-template-columns:1.15fr repeat(4,1fr);align-items:center;margin-top:18px;padding:24px 0}
+#app .totalsH button{padding:0 clamp(14px,1.8vw,28px);text-align:left;min-width:0;justify-content:flex-start;border-radius:0}
+#app .totalsH button:hover{transform:translateY(-3px)}
+#app .totalH{gap:13px}
+#app .totalsH small{display:block;color:var(--soft);font:550 12px/1.4 var(--sans);margin:0}
+#app .totalH strong{display:flex;align-items:center;gap:3px;font-size:16px;margin-bottom:4px}
+#app .totalH strong svg{width:15px}
+.donut{width:78px;flex-shrink:0;display:grid;place-items:center}
+.donut>*{grid-area:1/1}
+#app .donut svg{width:100%;height:auto;transform:rotate(-90deg);fill:none;stroke:var(--line);stroke-width:7}
+.donut circle:last-child{stroke:var(--accent);stroke-linecap:round;transition:stroke-dashoffset .8s ease}
+.donut b{font-size:18px;letter-spacing:-.8px}
+#app button.areaH{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;border-left:1px solid var(--edge)}
+.areaH>span,.areaH small{display:flex;align-items:center;gap:7px;font-size:14px}
+.areaH b,.areaH em{margin-left:auto}
+.areaH em{float:right;font-size:11px;font-style:normal}
+#app .areaH svg{color:var(--tone)}
+.k0,[data-panel="0"],[data-panel="2"]{--tone:#199373}
+.k1,[data-panel="1"]{--tone:#dc902d}
+.k2,[data-panel="4"]{--tone:#d66474}
+.k3,[data-panel="3"],[data-panel="5"]{--tone:#8871d4}
+.trackH{border-radius:40px;height:7px;background:color-mix(in srgb,var(--tone) 14%,var(--paper))}
+.trackH div{height:100%;border-radius:inherit;background:var(--tone);transition:width .55s cubic-bezier(.2,.85,.25,1)}
+.datesH{display:flex;align-items:center;gap:8px;margin:20px 0 24px}
+#app .datesH .tool{width:34px;height:44px}
+#app .datesH .dateH{flex:1;gap:8px;position:relative;background:var(--ice);padding:14px 3px;border:1px solid var(--edge);border-radius:17px;min-width:0}
+#app .datesH .dateH[aria-pressed=true]{background:var(--accent);color:white;box-shadow:0 6px 16px color-mix(in srgb,var(--accent) 21%,transparent)}
+.dateH strong{font-size:18px}
+.dateH span,.dateH small{font-size:12px;color:inherit;opacity:.85;white-space:nowrap}
+.dateH i{width:5px;height:5px;border-radius:50%;background:#e9b35f;position:absolute;bottom:5px}
+#app button.jumpH,#app .sectionTitle button,#app .pageH button,#app .footH button{font-size:13px;border:1px solid var(--line);padding:10px 14px;background:var(--paper)}
+#app .jumpH svg,#app .sectionTitle svg{width:16px;height:16px}
+.sectionTitle,.pageH{gap:12px;margin:23px 0 16px}
+#app .sectionTitle h2,#app .pageH h1{font:600 26px/1.3 var(--serif);letter-spacing:-.8px;display:flex;align-items:center;gap:10px;margin:0 auto 0 0}
+#app .pageH{margin-top:6px;margin-bottom:22px}
+#app .pageH h1{font-size:34px}
+#app .pageH h1 svg{width:32px;height:32px;color:var(--accent)}
+#app button.metricH{background:none;border:none;color:var(--soft)}
+.dayGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.dayGrid>div{min-width:0}
+#app .cardH,#app .moduleH section{padding:24px;margin:0 0 20px;scroll-margin-top:102px}
+#app .cardH h2{display:flex;align-items:center;gap:12px;font-size:19px;line-height:1.25;letter-spacing:-.55px;margin:0 0 16px;font-weight:780}
+#app .cardH h2 small{margin-left:auto;font:600 13px var(--sans);color:var(--soft)}
+.panelBadge{width:39px;height:39px;border-radius:14px;background:color-mix(in srgb,var(--tone) 13%,var(--paper));display:grid;place-items:center;color:var(--tone)}
+#app .panelBadge svg{width:22px;height:22px}
+#app .cardH .routineTop{padding:0;margin:0 0 12px}
+#app .routineTop .row{font-size:13px;color:var(--soft)}
+#app .routineTop .row b{font-size:14px;color:var(--ink)}
+#app .routineTop .track{height:6px;background:color-mix(in srgb,var(--tone) 12%,var(--paper))}
+#app .routineTop .track div{background:var(--tone)!important}
+#app .editRow{margin:14px 0}
+#app .editRow button{font-size:13px;border-radius:12px;padding:8px 12px}
+#app .habit{min-height:60px;border-color:var(--edge);font-size:14px;gap:8px}
+#app .habit button{border-radius:12px}
+#app .cardH [id^=item]{border-color:var(--edge)}
+#app .cardH .location{font-size:13px}
+#app .cardH small{line-height:1.45}
+#app .cardH .metrics input,#app .cardH .habit input,#app textarea,#app select,#box input,#box select,#box textarea{font-family:var(--sans);border-radius:12px}
+#app .moduleH{animation:liftH .36s ease-out}
+#app .moduleH section h2{letter-spacing:-.5px}
+#app .moduleH .channel,#app .moduleH .stats16>div,#app .moduleH .circle16,#app .moduleH .ideaCard{border-radius:18px}
+#app .moduleH .channel{transition:transform .25s}
+#app .moduleH .channel:hover{transform:translateY(-3px)}
+#app .moduleH .wallet,#app .moduleH .main16{border-radius:var(--round);box-shadow:var(--cardShadow)}
+.footH{gap:9px;justify-content:center;flex-wrap:wrap;padding:15px 0}
+#statusLine{display:block;text-align:center}
+#box{border-radius:25px;box-shadow:0 25px 100px #071a272b;font-family:var(--sans)}
+#box::backdrop{background:#041f284f;backdrop-filter:blur(8px)}
+@media(max-width:1100px){
+ #app{--wrap:94%}
+ #app .routes button{padding:11px 12px;gap:6px;font-size:13px}
+ #app .account span{display:none}
+ #app .tools .account{padding:10px}
+ #app .totalsH button{padding:0 12px}
+ .donut{width:58px}.donut b{font-size:15px}
+ .areaH>span{font-size:13px;gap:4px}
+ #app .datesH .dateH{gap:4px}
+ #app .datesH button.jumpH{font-size:0;gap:0}
+ .glassClock{margin:16px}
+}
+@media(max-width:960px){
+ #app .routes button{flex-direction:column;gap:4px;font-size:12px;padding:8px 10px;border-radius:16px}
+ #app .tools{gap:0}
+ .totalsH{grid-template-columns:1fr 1fr 1fr;row-gap:18px}
+ #app button.totalH{grid-row:span 2;flex-direction:column;text-align:center;gap:5px}
+ .donut{width:86px}.donut b{font-size:20px}
+ #app button.areaH{gap:7px;padding:0 22px}
+ #app .datesH .dateH{flex-direction:column;padding:8px 0 10px;gap:1px}
+ #app .cardH,#app .moduleH section{padding:17px}
+ .intro{padding:28px 24px}
+ #app .intro h1,#app .intro h1 button{font-size:32px}
+ .welcome{min-height:240px}
+}
+@media(max-width:800px){
+ #app{--wrap:min(94%,670px);--round:21px}
+ .mastIn{height:68px}
+ #app .routes{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(96%,530px);background:var(--paper);box-shadow:0 5px 28px #052d3024,0 2px 4px #052d3011;justify-content:space-evenly;border:1px solid var(--line);padding:5px;border-radius:25px;z-index:60}
+ [data-glass=on] #app .mast{backdrop-filter:none;background:var(--paper)}
+ [data-glass=on] #app .routes{background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(24px)}
+ #app .routes button{flex:1;border-radius:19px;min-width:0;font-size:11px;padding:9px 0;gap:4px}
+ #app .routes button svg{width:20px;height:20px}
+ .layoutH{padding:16px 0 calc(110px + env(safe-area-inset-bottom))}
+ .dayGrid{display:block}
+ #app .cardH{scroll-margin-top:92px;margin-bottom:14px}
+ #app .welcome{min-height:228px}
+ .datesH{gap:5px}
+ #app .datesH .tool{width:22px}
+ #app .datesH button.jumpH{display:none}
+ #app .sectionTitle{margin:16px 0 12px}
+ #app .sectionTitle h2{font-size:22px}
+ #app .tools .account{margin-left:4px}
+}
+@media(max-width:630px){
+ .mastIn{height:64px}
+ #app .logoH{gap:6px}
+ #app .logoH svg{width:34px;height:34px}
+ #app .logoH span{font-size:23px}
+ #app .logoH small{font-size:8px;margin-top:4px;letter-spacing:.9px}
+ #app .welcome{display:block;border-radius:23px;min-height:275px;background:#fbf1d9}
+ #app .scenery{width:100%;min-width:100%;height:70%;max-width:none}
+ #app .atmosphere{background:linear-gradient(174deg,#fcf2dd 0%,#fcf2dd 39%,transparent 65%)}
+ [data-shade=night] #app .welcome{background:#0d2f36}
+ [data-shade=night] #app .atmosphere{background:linear-gradient(174deg,#0d2f36 0%,#0d2f36 33%,transparent 68%)}
+ .intro{max-width:100%;padding:19px 18px 110px}
+ #app .intro .when,.hij{font-size:12px;gap:6px}
+ #app .intro .lucide{width:15px;height:15px}
+ #app .intro h1,#app .intro h1 button{font-size:clamp(24px,6.85vw,32px);line-height:1.12}
+ #app .intro h1{margin:10px 0}
+ .glassClock{position:absolute;bottom:10px;left:10px;right:10px;display:flex;align-items:center;justify-content:space-between;margin:0;padding:10px 12px;border-radius:15px;gap:6px}
+ .glassClock strong,.glassClock span,#app .glassClock button b{font-size:11px}
+ #app .glassClock button{border:0;padding:0;gap:6px}
+ .glassClock>span{font-size:0;gap:0}
+ #app .glassClock>span svg{width:13px}
+ .glassClock strong{margin-right:auto}
+ #app .sectionTitle button{font-size:12px;padding:8px 10px}
+ #app .sectionTitle .metricH{display:none}
+ .totalsH{grid-template-columns:1fr 1fr;gap:16px 19px;padding:16px;margin-top:12px}
+ #app button.totalH{grid-area:1/1/2/3;flex-direction:row;text-align:left;padding:0 0 12px;border-bottom:1px solid var(--edge);gap:12px}
+ #app .totalH strong{font-size:16px;margin:0 0 2px}
+ .donut{width:56px}.donut b{font-size:14px}
+ #app button.areaH{padding:0;border:0;gap:6px}
+ #app .areaH svg{width:16px;height:16px}
+ #app .totalsH small{font-size:11px}
+ #app .totalsH .areaH>span{font-size:13px;gap:6px}
+ .datesH{gap:4px;margin:14px -6px}
+ #app .datesH .dateH{border-radius:13px;gap:1px;padding:7px 0 10px}
+ #app .dateH strong{font-size:16px}
+ #app .dateH small,#app .dateH span{font-size:11px}
+ #app .datesH .tool{width:17px}
+ #app .pageH{margin:3px 0 14px}
+ #app .pageH h1{font-size:23px}
+ #app .pageH button{font-size:12px;padding:8px 10px;gap:5px}
+ #app .pageH h1 svg{width:23px;height:23px}
+ #app .cardH,#app .moduleH section{padding:15px}
+ #app .cardH h2{font-size:18px;gap:9px}
+ #app .cardH h2 small{font-size:11px}
+ #app .cardH .habit{font-size:13px;gap:5px}
+ #app .habit button{width:34px}
+ #app .panelBadge{width:34px;height:34px;border-radius:12px}
+ #app .metricH{display:none}
+ .footH{gap:6px}
+ #app .footH button{font-size:12px;padding:8px}
+ .footH svg{display:none}
+}
+@media(max-width:370px){
+ #app .tools .tool{width:32px}
+ #app .totalsH{gap:12px;padding:12px}
+ #app .totalsH .areaH>span{font-size:12px;gap:3px}
+ .glassClock>span{display:none}
+ #app .cardH,#app .moduleH section{padding:12px}
+ #app .cardH h2{font-size:16px}
+ .datesH{gap:2px}
+ #app .datesH .dateH{border-radius:11px}
+}
+@media(prefers-reduced-motion:reduce){#app *{animation:none!important;transition:none!important}}
+#app .totalsH button.metricH{display:none}
+#app .cardH h2 button.end{margin-left:auto;font:650 12px var(--sans);padding:6px 9px}
+@media(max-width:630px){
+ #app .totalsH button.metricH{display:flex;grid-area:1/2/2/3;justify-self:end;flex-wrap:wrap;align-content:center;padding:0 0 12px;gap:3px 6px;font-size:11px;width:105px;justify-content:center}
+ .metricH svg{width:15px;height:15px}
+ .metricH b{width:100%;text-align:center}
+ .metricH svg:last-child{display:none}
+ #app .dateH i{bottom:1px}
+}
