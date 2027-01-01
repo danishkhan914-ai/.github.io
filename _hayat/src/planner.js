@@ -253,15 +253,55 @@ function disciplineInfo(key){
  const unit=c?h.unit:t[2],name=c?h.name:names[id]
  return {c,id,h,t,field,name,unit,note:c?field:id}
 }
+function answerOptions(key){
+ const {h,field,name}=disciplineInfo(key),hidden=!!db.hideAnswers?.[key]
+ const direct=h?.check&&r[field]!=null&&r[field]!==''
+ const manual=direct||r['answer'+key]
+ const setup=h?.check&&!db.answerUnits?.[key]
+ modal(esc(name),`<p>Yes / No buttons · All dates</p>
+ <button class="monthly active" onclick="changeAnswers('${key}',${!hidden})">${hidden?'＋ Add Yes / No':'Remove Yes / No'}</button>
+ <small>${setup?'Choose a unit and target before switching to numbers. ':' '}Saved answers and notes stay intact. Entering a new amount switches that day to automatic scoring.</small>
+ ${manual?`<button class="monthly warn" onclick="clearAnswerOnly('${key}')">Delete answer · ${short(d)}</button><small>Keep the amount and note. Any amount will be scored automatically.</small>`:''}
+ <button class="monthly" onclick="entryMenu('${key}')">Delete entry or remove habit…</button><button onclick="box.close()">Cancel</button>`)
+}
+function clearAnswerOnly(key){
+ const {h,field}=disciplineInfo(key)
+ if(h?.check)delete r[field]
+ delete r['answer'+key]
+ box.close();save();view(0)
+}
+function changeAnswers(key,hide){
+ const {h,name}=disciplineInfo(key)
+ if(hide&&h?.check&&!db.answerUnits?.[key]){
+ modal(esc(name),`<form><label>Unit<input name="unit" required maxlength="15" placeholder="min, km, times…" pattern=".*\\S.*"></label><label>Target<select name="op"><option>At least</option><option>At most</option></select></label><label>Amount<input name="goal" required type="number" min="0" step="any" value="1"></label><button class="active">Save and remove Yes / No</button><button type="button" onclick="box.close()">Cancel</button></form>`)
+ box.querySelector('form').onsubmit=e=>{
+ e.preventDefault()
+ const f=e.target.elements
+ db.answerUnits??={}
+ db.answerUnits[key]={unit:f.unit.value.trim(),goal:+f.goal.value,max:f.op.selectedIndex===1}
+ changeAnswers(key,true)
+ }
+ return
+ }
+ db.hideAnswers??={};db.hideAnswers[key]=hide
+ box.close();save();view(0)
+}
+function answerScore(x,h){
+ const key='c'+h.id,config=db.answerUnits?.[key],v=x['amount'+key]
+ if(!config||v==null||v==='')return null
+ return config.max?+v<=config.goal:+v>=config.goal
+}
 function disciplineRow(key){
  const {c,id,h,t,field,name,unit,note}=disciplineInfo(key)
- const goal=c?(h.max?'≤':'≥')+' '+h.goal:t[3]+' '+limit(r,id)
- const title=h?.check?'Yes / No':goal+' '+unit
- const input=h?.check?'':`<label class="qtyD"><input type="number" min="0" step="${!c&&[8,13,18].includes(id)?1:'any'}" inputmode="${!c&&[8,13,18].includes(id)?'numeric':'decimal'}" placeholder="—" aria-label="${esc(c?name+' '+unit:metrics[field])}" value="${esc(r[field])}" ${c?'data-field="'+field+'"':'data-sync="'+field+'"'} oninput="disciplineInput(this,'${key}')"><span>${esc(!c&&id===18?'meals':unit)}</span></label>`
+ const config=h?.check&&db.answerUnits?.[key],hide=db.hideAnswers?.[key]
+ const qty=config?'amount'+key:field,units=config?config.unit:unit
+ const goal=config?(config.max?'≤':'≥')+' '+config.goal:c?(h.max?'≤':'≥')+' '+h.goal:t[3]+' '+limit(r,id)
+ const title=h?.check&&!config?'Yes / No':goal+' '+units
+ const input=h?.check&&!config?'':`<label class="qtyD"><input type="number" min="0" step="${!c&&[8,13,18].includes(id)?1:'any'}" inputmode="${!c&&[8,13,18].includes(id)?'numeric':'decimal'}" placeholder="—" aria-label="${esc(c?name+' '+units:metrics[field])}" value="${esc(r[qty])}" ${c?'data-field="'+qty+'"':'data-sync="'+field+'"'} oninput="disciplineInput(this,'${key}')"><span>${esc(!c&&id===18?'meals':units)}</span></label>`
  return `<div class="disciplineD" data-habit="${key}">
- <div class="dHead"><strong>${esc(name)}</strong>${noteBtn(note)}<button class="trashD" aria-label="Delete entry or remove ${esc(name)}" onclick="entryMenu('${key}')"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg></button></div>
+ <div class="dHead"><strong>${esc(name)}</strong><button class="optionsD" aria-label="Yes / No settings for ${esc(name)}" onclick="answerOptions('${key}')">•••</button>${noteBtn(note)}<button class="trashD" aria-label="Delete entry or remove ${esc(name)}" onclick="entryMenu('${key}')"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg></button></div>
  <div class="dLine"><small>${esc(title)}</small><span class="dState"></span></div>
- <div class="dControls">${input}<button onclick="answerD('${key}',1)" aria-label="${esc(name)} Yes">Yes</button><button onclick="answerD('${key}',-1)" aria-label="${esc(name)} No">No</button></div>
+ <div class="dControls">${input}${hide?'':`<button onclick="answerD('${key}',1)" aria-label="${esc(name)} Yes">Yes</button><button onclick="answerD('${key}',-1)" aria-label="${esc(name)} No">No</button>`}</div>
  ${r['memo'+note]?'<small class="dNote">'+esc(r['memo'+note])+'</small>':''}</div>`
 }
 function disciplineInput(el,key){
@@ -269,26 +309,27 @@ function disciplineInput(el,key){
  delete r['answer'+key]
  if(!c)return updateEntry(el,field)
  if(el.value<0)el.value=0
- r[field]=el.value;save();paint()
+ if(db.answerUnits?.[key]){delete r[field];r['amount'+key]=el.value}else r[field]=el.value;save();paint()
 }
 function answerD(key,v){
  const {h,field}=disciplineInfo(key)
- if(h?.check){const a=v===1?'1':'0';if(r[field]===a)delete r[field];else r[field]=a}
+ if(h?.check&&!db.answerUnits?.[key]){const a=v===1?'1':'0';if(r[field]===a)delete r[field];else r[field]=a}
  else if(+r['answer'+key]===v)delete r['answer'+key]
- else r['answer'+key]=String(v)
+ else {if(h?.check)delete r[field];r['answer'+key]=String(v)}
  save();paint()
 }
 function paintDiscipline(){
  for(const node of document.querySelectorAll('.disciplineD')){
  const key=node.dataset.habit,{c,id,h,field}=disciplineInfo(key)
- const v=c?(passed(r,h)?1:r['answer'+key]||r[field]!=null&&r[field]!==''?-1:0):state(r,id)
+ const v=c?(passed(r,h)?1:r['answer'+key]||answerScore(r,h)!=null||r[field]!=null&&r[field]!==''?-1:0):state(r,id)
  node.querySelectorAll('.dControls button').forEach((b,j)=>b.setAttribute('aria-pressed',String(v===(j?-1:1))))
- node.querySelector('.dState').textContent=h?.check?'':r['answer'+key]?'Manual':v?'Auto':''
+ const manual=r['answer'+key]||h?.check&&r[field]
+ node.querySelector('.dState').textContent=v?(manual?'Manual':'Auto')+(db.hideAnswers?.[key]?(v===1?' · Yes':' · No'):''):''
  }
 }
 function entryMenu(key){
  const {c,id,name,note,field}=disciplineInfo(key)
- const has=r[field]!=null&&r[field]!==''||r['answer'+key]||r['memo'+note]||!c&&r['mark'+id]
+ const has=r['amount'+key]||r[field]!=null&&r[field]!==''||r['answer'+key]||r['memo'+note]||!c&&r['mark'+id]
  modal(esc(name),`<p>${short(d)} · Discipline routine</p>
  <button class="monthly warn" ${has?'':'disabled'} onclick="clearDiscipline('${key}')">Delete entry for ${short(d)}</button>
  <small>Clears this date’s answer, amount and note${!c&&healthKeys.includes(field)?', including the linked Health value':''}. Other dates stay unchanged.${!c&&id===12?' Work logs stay saved and may still count automatically.':''}</small>
@@ -297,7 +338,7 @@ function entryMenu(key){
 }
 function clearDiscipline(key){
  const {c,id,field,note}=disciplineInfo(key)
- delete r[field];delete r['answer'+key];delete r['memo'+note]
+ delete r[field];delete r['amount'+key];delete r['answer'+key];delete r['memo'+note]
  if(!c){delete r['mark'+id];delete r['goal'+id];if(id===10)delete r.liftGoal}
  box.close();save();view(0)
 }
@@ -319,7 +360,7 @@ function routineMeters(){
 }
 function routine(g,prayerBlock=''){
  let ids=shown(g)
- return `<div class="routineTop" id="routineMeter${g}"></div><div class="row editRow"><button class="active" onclick="customForm(${g})">＋ Add habit</button><button class="end" onclick="moving[${g}]=!moving[${g}];view(0)">${moving[g]?'Done':'↕ Reorder'}</button></div>${g?'':'<small class="tipD">Enter an amount for automatic scoring or choose Yes / No. Tap a manual answer again to undo.</small>'+(inactiveBase().length?'<button onclick="restoreBase()">Removed habits ('+inactiveBase().length+')</button>':'')}`+ids.map((key,j)=>{
+ return `<div class="routineTop" id="routineMeter${g}"></div><div class="row editRow"><button class="active" onclick="customForm(${g})">＋ Add habit</button><button class="end" onclick="moving[${g}]=!moving[${g}];view(0)">${moving[g]?'Done':'↕ Reorder'}</button></div>${g?'':'<small class="tipD">Enter an amount for automatic scoring or choose Yes / No. Use ••• to add or remove Yes / No, or delete just the answer.</small>'+(inactiveBase().length?'<button onclick="restoreBase()">Removed habits ('+inactiveBase().length+')</button>':'')}`+ids.map((key,j)=>{
  let c=key[0]==='c',id=+key.slice(1),h=c?db.custom[id]:null
  let label=c?h.name:names[id]
  let tools=moving[g]?`<div class="row sortLine"><b>${esc(label)}</b><button class="end" aria-label="Move up" onclick="moveRoutine(${g},${j},-1)" ${j?'':'disabled'}>↑</button><button aria-label="Move down" onclick="moveRoutine(${g},${j},1)" ${j<ids.length-1?'':'disabled'}>↓</button></div>`:''
@@ -333,14 +374,14 @@ function askRemove(id){
 function removeCustom(id,all){
  let h=db.custom[id];h.end=all?h.start:d
  let k='custom'+id
- for(let [i,x] of Object.entries(db.days))if(all||+i>=d){delete x[k];delete x['answerc'+id];delete x['memo'+k]}
+ for(let [i,x] of Object.entries(db.days))if(all||+i>=d){delete x[k];delete x['amountc'+id];delete x['answerc'+id];delete x['memo'+k]}
  if(all)h.name=''
  box.close();save();view(0)
 }
 
 migrateExtras()
 const customFor=i=>(db.custom||[]).filter(h=>h.start<=i&&i<h.end)
-const passed=(x,h)=>x['answerc'+h.id]?+x['answerc'+h.id]===1:x['custom'+h.id]!==undefined&&x['custom'+h.id]!==''&&(h.max?+x['custom'+h.id]<=h.goal:+x['custom'+h.id]>=h.goal)
+const passed=(x,h)=>x['answerc'+h.id]?+x['answerc'+h.id]===1:answerScore(x,h)??(x['custom'+h.id]!==undefined&&x['custom'+h.id]!==''&&(h.max?+x['custom'+h.id]<=h.goal:+x['custom'+h.id]>=h.goal))
 const templates=[['Reading','pages',10],['Stretching','min',10],['Walking','km',3],['Fibre','g',30],['Family time','min',30],['Meditation','min',5]]
 function presetHabit(i){
  let f=box.querySelector('form').elements,[name,unit,goal]=templates[i];f[0].value=name;f[1].value=unit;f[2].selectedIndex=0;f[3].value=goal;previewHabit()

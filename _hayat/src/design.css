@@ -302,3 +302,4 @@ html[data-shade=night] #app .moduleH section:not(.wallet,.ridge,.main16,.studioN
 .qtyD input::-webkit-inner-spin-button{appearance:none}
 .qtyD span{color:var(--soft);font-size:11px;overflow-wrap:anywhere;max-width:50%}
 .dNote{display:block;margin-top:7px;overflow-wrap:anywhere}
+#app .dHead .optionsD{font-size:12px;letter-spacing:1px;background:transparent;color:var(--soft);border:0;box-shadow:none}#app .dHead .optionsD:hover{background:var(--tint)}
