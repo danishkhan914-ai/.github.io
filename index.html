@@ -566,7 +566,7 @@ html body .tabs button:not(.active){color:var(--ink)}
 #bodyArea .recap16 .stats16>div{line-height:1.35}
 #bodyArea .recap16 .period .row:first-child button:not(.active){color:var(--ink)}
 #bodyArea .recap16 section.main16 h2{line-height:1.23}
-#gLogin{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:11px 14px;margin:12px 0 8px;border-radius:24px;font-size:14px;font-weight:600}#gLogin svg{flex:none}#gsNote{overflow-wrap:anywhere}.connect10 code,.connect10 b{overflow-wrap:anywhere}</style>
+#login27{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:13px 17px;margin:12px 0 8px;border-radius:21px}#syncState{font-size:12px;text-align:left}#syncForm label{display:block;margin:12px 0}#syncForm input{width:100%;display:block;margin-top:7px}#syncNotice{overflow-wrap:anywhere}</style>
 <header><nav><div class="row brand"><svg viewBox="0 0 32 32" style="width:35px;height:35px" fill="#155b48"><path d="M18 2A14 14 0 1 0 30 20A13 13 0 0 1 18 2"/><path fill="#cb973c" d="M23 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/></svg>Mizan <small>2027</small></div><div class="tabs"><button id="daily" onclick="view(0)">Daily</button><button id="progress" onclick="view(1)">Progress</button><button id="workTab" onclick="view(3)">Work</button><button id="finTab" onclick="view(2)">Finance</button><button id="summary16" onclick="view(4)">Summary</button></div><div class="row"><button onclick="go(today=istDay())" class="hide">Today</button><button class="shadeToggle" title="Switch light / dark" aria-label="Switch light / dark" onclick="switchMode()">☾</button><button title="Themes" aria-label="Themes" onclick="looks()" class="paint9"><span></span></button><button id="cal" aria-label="Calendar" onclick="calendar()"></button><button id="gear" aria-label="Settings" onclick="settings()"></button></div><time id="navTime"></time></nav></header>
 <main><div class="hero"><svg id="skyScene" aria-hidden="true" viewBox="0 0 760 190" preserveAspectRatio="none"><defs><g id="tower"><path d="M-6 0L-4-89H-8V-94H-4V-109L0-132L4-109V-94H8V-89H4L6 0Z"/></g><g id="dome"><path d="M-46 0V-42H-51C-55-83-13-82 0-107C13-82 55-83 51-42H46V0Z"/><path stroke="currentColor" d="M0-104v-14"/></g></defs>
 <defs><linearGradient id="skyGradient" x2="0" y2="1"><stop stop-color="var(--zenith)"/><stop offset=".78" stop-color="var(--horizon)"/></linearGradient><radialGradient id="sunHalo"><stop stop-color="#ffeba2" stop-opacity=".98"/><stop offset="1" stop-color="#ffeba2" stop-opacity="0"/></radialGradient></defs>
@@ -574,148 +574,174 @@ html body .tabs button:not(.active){color:var(--ink)}
 <g id="skyOrb"><g id="roundSky"><g id="sun11"><circle r="67" fill="url(#sunHalo)"/><circle r="25" fill="#fff0b3"/></g><g id="moon11"><circle r="44" fill="url(#sunHalo)" opacity=".23"/><path d="M7-22A23 23 0 1 0 23 12A20 20 0 0 1 7-22" fill="#fff7d6"/></g></g></g><g class="hills11"><path fill="#d6d9ba" d="M0 155Q100 150 205 91T371 96Q440 125 545 82T760 55V190H0Z"/><path fill="#adc3aa" d="M0 166Q175 89 328 130T590 104T760 84V190H0Z"/><path fill="#729e89" d="M0 190Q100 141 240 147T440 157Q640 91 760 117V190Z"/>
 </g><g id="minarets11" fill="#376f61" color="#376f61" transform="translate(603 161)"><use href="#tower" x="-85"/><use href="#tower" x="85"/><use href="#dome"/><use href="#dome" transform="translate(-57 0) scale(.53)"/><use href="#dome" transform="translate(57 0) scale(.53)"/><path d="M-100 0v-22h200V0"/><path fill="#ffedbd" d="M-26-19v-12q5-11 10 0v12M-5-19v-12q5-11 10 0v12M16-19v-12q5-11 10 0v12"/></g>
 <path fill="#215645" d="M180 190Q350 168 480 156T760 132V190Z"/><path id="birds11" stroke="#466956" stroke-width="2" fill="none" d="M335 53q8-2 13 5 4-8 13-9m16-17q6 0 10 5 4-7 10-7m-13 36q5 0 9 4 3-5 9-6"/></svg>
-<h1>Assalamu Alaikum, <bdi id="greet17">Friend</bdi><button id="edit17" onclick="nameForm17()" title="Edit name" aria-label="Edit name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m4 16 12-12 4 4L8 20l-5 1zM13 7l4 4"/></svg></button></h1><div class="row date" id="stamp"></div><div class="liveClock"><time id="localNow"></time><small>Rampur · <span id="liveDate"></span></small></div><small id="sunWindow" title="Sunrise and sunset in Rampur"></small><button id="slide17" onclick="if(Date.now()>skip17)metric17(1)" onpointerdown="touch17(event)" onpointerup="touch17(event)" onpointercancel="touch17(event)"><span><small></small><b></b></span><em aria-hidden="true"><i></i><i></i><i></i></em></button></div><div id="tally" hidden></div><button id="gLogin" onclick="GDrive.panel()"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="white"/><path stroke="#4285f4" stroke-width="3" fill="none" d="M12 12h7q0 4-3 6"/><path stroke="#34a853" stroke-width="3" fill="none" d="M16.8 17.4A7 7 0 0 1 5.5 15"/><path stroke="#fbbc04" stroke-width="3" fill="none" d="M5.6 15a7 7 0 0 1 0-6"/><path stroke="#ea4335" stroke-width="3" fill="none" d="M5.6 9a7 7 0 0 1 11-2.3"/></svg><span id="googleLabel" aria-live="polite">Google sync · Set up</span></button><button id="hub13" onclick="connections()"><span><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 19a5 5 0 0 1-1-10 7 7 0 0 1 13 1 4.5 4.5 0 0 1-1 9Z"/></svg>Connections</span><small>Space · Library · Drive ↗</small></button><div id="week" class="week"></div><div id="bodyArea"></div><button class="syncButton" onclick="settings()">Backup & restore</button><footer id="statusLine">Saved on this browser · Backup in Settings</footer></main><dialog id="box"></dialog><script>// Register the origin (without the repository path) as an OAuth Web client.
-const mizanClientID = ''
-const GDrive = (()=>{
- const scope='https://www.googleapis.com/auth/drive.appdata',api='https://www.googleapis.com/drive/v3/files',name='Mizan-2027.json'
- let token='',email='',uid='',until=0,timer,expiry,live=false,working=false,review=null,base='',note='',generation=0
- const el=id=>document.getElementById(id),json=()=>JSON.stringify(db)
- const client=()=>mizanClientID||localStorage.getItem('mizanGoogleClient')||''
- function status(s){
-  note=s
-  let b=el('googleLabel');if(b)b.textContent=s||'Sign in with Google'
-  let a=el('gsNote');if(a)a.textContent=s
+<h1>Assalamu Alaikum, <bdi id="greet17">Friend</bdi><button id="edit17" onclick="nameForm17()" title="Edit name" aria-label="Edit name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m4 16 12-12 4 4L8 20l-5 1zM13 7l4 4"/></svg></button></h1><div class="row date" id="stamp"></div><div class="liveClock"><time id="localNow"></time><small>Rampur · <span id="liveDate"></span></small></div><small id="sunWindow" title="Sunrise and sunset in Rampur"></small><button id="slide17" onclick="if(Date.now()>skip17)metric17(1)" onpointerdown="touch17(event)" onpointerup="touch17(event)" onpointercancel="touch17(event)"><span><small></small><b></b></span><em aria-hidden="true"><i></i><i></i><i></i></em></button></div><div id="tally" hidden></div><button id="login27" onclick="MizanSync.panel()"><b id="syncTitle">Email sign-in</b><small id="syncState">Saved on device</small></button><button id="hub13" onclick="connections()"><span><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 19a5 5 0 0 1-1-10 7 7 0 0 1 13 1 4.5 4.5 0 0 1-1 9Z"/></svg>Connections</span><small>Space · Library · Claude ↗</small></button><div id="week" class="week"></div><div id="bodyArea"></div><button class="syncButton" onclick="settings()">Backup & restore</button><footer id="statusLine">Saved on this browser · Backup in Settings</footer></main><dialog id="box"></dialog><script>const MizanSync=(()=>{
+ const url='https://uxyxgsxpurukzqaduopc.supabase.co', key='sb_publishable_EZAtHnJ9oST5N4Cqsaw3bA_CwqOw50L'
+ const table='mizan_2027', get=id=>document.getElementById(id)
+ let client,user,channel,rev=null,dirty=false,conflict=null,working=false,again=false,timer,epoch=0,active=false,notice='',loading=false
+ const dataKey=()=>user&&active?'mizan27:'+user.id:'mizan27'
+ const accountOpen=()=>box.open&&get('syncNotice')
+ function status(text){
+  notice=text
+  for(let id of ['syncNotice','syncState'])if(get(id))get(id).textContent=text
+  if(get('syncTitle'))get('syncTitle').textContent=user?'My account':'Email sign-in'
  }
- function logout(s='Sign in with Google'){
-  generation++;clearTimeout(timer);clearTimeout(expiry);token=email=uid=base='';review=null;live=working=false;status(s)
+ function persist(){
+  const raw=JSON.stringify(db)
+  if(active){
+   localStorage.setItem(dataKey(),JSON.stringify({raw,rev,dirty:true}))
+   dirty=true;status('Saved locally · sync pending');schedule()
+  }else localStorage.mizan27=raw
  }
- function setup(){
-  let v=el('gsID').value.trim()
-  if(!/^\d+-[a-z0-9]+\.apps\.googleusercontent\.com$/i.test(v)){status('Enter a valid Web client ID, never a secret.');return}
-  localStorage.setItem('mizanGoogleClient',v);panel()
+ function schedule(ms=950){clearTimeout(timer);timer=setTimeout(run,ms)}
+ function summary(raw){
+  let x=parseBackup(raw)
+  return recordedDays(x).length+' days · '+(x.ledger||[]).length+' transactions · '+(x.projects||[]).length+' ideas'
  }
  function panel(){
-  let desc=b=>recordedDays(b).length+' days · '+(b.ledger||[]).length+' transactions'
-  let actions=working?'<p>Checking Google Drive…</p>':!client()?
-   '<p>Google sign-in needs a Web client ID for this site. Your planner still saves locally.</p><details><summary>Site owner setup</summary><p>Enable the Drive API and register this JavaScript origin in Google Cloud.</p><code>'+esc(location.origin)+'</code><input id="gsID" aria-label="Web client ID" placeholder="…apps.googleusercontent.com"><button onclick="GDrive.setup()">Save ID on this device</button></details>':
-   !token?'<button id="gsAuth" class="monthly active" onclick="GDrive.login()">Sign in with Google</button>':
-   review?'<p><b>This browser</b> · '+desc(db)+'</p><p><b>Google Drive</b> · '+(review.raw?desc(parseBackup(review.raw))+' · '+esc(new Date(review.time).toLocaleString()):'No backup yet')+'</p>'+
-   (review.raw?'<button class="monthly active" onclick="GDrive.choose(false)">Load Drive copy on this device</button><button class="monthly" onclick="GDrive.exportOther()">Download Drive copy</button>':'')+
-   '<button class="monthly" onclick="GDrive.choose(true)">'+(review.raw?'Replace Drive with this device':'Start sync with this device')+'</button>':
-   '<button class="monthly active" onclick="GDrive.sync()">Sync now</button>'
-  showPanel('Google sync','<div class="connect10"><b>'+esc(email||'Mizan · 2027')+'</b><small>Sync all entries, including finance, health and journal, to the private app folder in your Google Drive. Use the same Google account on each device. Sign in again after reload or session expiry.</small><p role="status" id="gsNote">'+esc(note)+'</p>'+actions+
-  '<button class="monthly" onclick="backup()">Download local backup</button>'+
-  (token&&!working?'<button class="monthly" onclick="GDrive.disconnect()">Sign out · keep local entries</button>':'')+
-  '<small>Only use a trusted device. Signing out leaves local entries here.</small></div>')
-  if(client()&&!token&&!working&&!window.google?.accounts?.oauth2){
-   let btn=el('gsAuth');btn.disabled=true;btn.textContent='Loading Google…'
-   let s=document.createElement('script');s.src='https://accounts.google.com/gsi/client'
-   s.onload=()=>{btn.disabled=false;btn.textContent='Sign in with Google'}
-   s.onerror=()=>{btn.textContent='Google unavailable · reopen to retry'};document.head.appendChild(s)
+  let html='<p id="syncNotice" role="status">'+esc(notice)+'</p>'
+  if(!url)html+='<p>Email sync is awaiting the site owner’s Supabase connection. Entries stay in this browser.</p>'
+  else if(!client)html+='<button class="monthly" onclick="MizanSync.start()">Retry connection</button>'
+  else if(!user)html+='<form id="syncForm"><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Password<input name="pass" type="password" required minlength="8" autocomplete="current-password" placeholder="8+ characters"></label><button type="submit" class="monthly active">Sign in</button><button type="submit" value="new" class="monthly">Create account</button></form><small>First time? Create an account with your Supabase team email and a new planner password. Confirm the email, then return here and sign in on both devices. Sign in only on trusted devices.</small>'
+  else{
+   html+='<b style="overflow-wrap:anywhere">'+esc(user.email)+'</b>'
+   if(conflict){
+    html+='<p>Choose one copy. Entries include your private journal, health and finances. Copies are not merged.</p><p>Device · '+summary(JSON.stringify(db))+'</p>'
+    if(conflict.row)html+='<p>Account · '+summary(conflict.row.payload)+'<br>'+esc(new Date(conflict.row.updated_at).toLocaleString())+'</p><button class="monthly active" onclick="MizanSync.choose(false)">Open account copy</button><button class="monthly" onclick="MizanSync.other()">Download account backup</button>'
+    html+='<button class="monthly" onclick="MizanSync.choose(true)">'+(conflict.row?'Replace account with device copy':'Save this planner to my account')+'</button>'
+   }else html+='<button class="monthly active" onclick="MizanSync.run()">Sync now</button>'
+   html+='<button class="monthly" onclick="MizanSync.logout()">Sign out</button><small>Sign out removes this account’s cache. Original guest entries remain on this device.</small>'
   }
+  showPanel('Account & sync',html+'<button class="monthly" onclick="backup()">Download device backup</button>')
+  if(get('syncForm'))get('syncForm').onsubmit=auth
  }
- function disconnect(){logout();localStorage.setItem('mizanLastGoogle','');box.close()}
- function login(){
-  let g=++generation
-  function fail(){if(g===generation){logout('Sign-in interrupted · retry');panel()}}
+ async function auth(e){
+  e.preventDefault()
+  let f=e.target,signup=e.submitter?.value==='new'
+  if(f.dataset.sent)return
+  f.dataset.sent='1';status('Connecting…')
   try{
-   google.accounts.oauth2.initTokenClient({client_id:client(),scope:'openid email '+scope,include_granted_scopes:false,prompt:'select_account',error_callback:fail,callback:r=>{
-    if(g!==generation)return
-    if(!r.access_token||!google.accounts.oauth2.hasGrantedAllScopes(r,scope)){fail();return}
-    token=r.access_token;until=Date.now()+Number(r.expires_in)*1000-15000
-    expiry=setTimeout(()=>{if(g===generation){logout('Sign in again · sync paused');if(el('gsNote')&&box.open)panel()}},Math.max(0,until-Date.now()))
-    sync(true)
-   }}).requestAccessToken()
-  }catch{fail()}
+   let args={email:f.elements.email.value.trim(),password:f.elements.pass.value}
+   let res=signup?await client.auth.signUp({...args,options:{emailRedirectTo:'https://danishkhan914-ai.github.io/.github.io/'}}):await client.auth.signInWithPassword(args)
+   if(res.error)throw res.error
+   f.elements.pass.value=''
+   if(!res.data.session)status('Check your inbox to confirm your email, then sign in here.')
+   else connect(res.data.session.user)
+  }catch(err){status(err.message||'Sign-in failed. Try again.')}
+  finally{delete f.dataset.sent}
  }
- async function request(url,opts={}){
-  let g=generation
-  if(!token||Date.now()>=until)throw Error('expired')
-  let res=await fetch(url,{...opts,cache:'no-store',headers:{...opts.headers,Authorization:'Bearer '+token},signal:AbortSignal.timeout(25000)})
-  if(g!==generation)throw Error('cancelled')
-  if(!res.ok)throw Error(String(res.status))
-  return res
+ function switchTo(raw){
+  let old=db
+  try{db=parseBackup(raw);migrateExtras();applyLook();view(mode)}
+  catch(e){db=old;applyLook();view(mode);throw e}
  }
- async function remote(){
-  let q=new URLSearchParams({spaces:'appDataFolder',q:"name = '"+name+"' and trashed = false",fields:'nextPageToken,files(id,version,modifiedTime)',pageSize:'10'})
-  let list=await (await request(api+'?'+q)).json(),files=list.files||[]
-  if(files.length>1||list.nextPageToken)throw Error('duplicates')
-  if(!files.length)return {rev:'',raw:''}
-  let f=files[0],res=await request(api+'/'+encodeURIComponent(f.id)+'?alt=media'),raw=await res.text()
-  parseBackup(raw)
-  return {raw,id:f.id,time:f.modifiedTime,rev:f.id+'-'+f.version,tag:res.headers.get('etag')}
- }
- async function upload(file,raw){
-  parseBackup(raw)
-  let url='https://www.googleapis.com/upload/drive/v3/files',body=raw,headers={'Content-Type':'application/json'}
-  if(file.id){
-   url+='/'+encodeURIComponent(file.id)+'?uploadType=media'
-   if(file.tag)headers['If-Match']=file.tag
-  }else{
-   let boundary='mizan'+crypto.randomUUID()
-   headers['Content-Type']='multipart/related; boundary='+boundary
-   body='--'+boundary+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+JSON.stringify({name,parents:['appDataFolder']})+'\r\n--'+boundary+'\r\nContent-Type: application/json\r\n\r\n'+raw+'\r\n--'+boundary+'--'
-   url+='?uploadType=multipart'
-  }
-  let f=await (await request(url+'&fields=id,version',{method:file.id?'PATCH':'POST',headers,body})).json()
-  return f.id+'-'+f.version
- }
- function queue(){
-  if(!live||!token)return
-  status('Changes pending · Google Drive');clearTimeout(timer);timer=setTimeout(()=>sync(),1800)
- }
- async function sync(first=false,choice=null){
-  if(working||!token)return
-  let g=generation,wasLive=live,selected=review
-  working=true;clearTimeout(timer);status('Checking Drive…')
-  if(first||box.open&&el('gsNote'))panel()
+ function connect(u){
+  if(!u||user?.id===u.id)return
+  if(user){location.reload();return}
+  user=u;epoch++
   try{
-   if(!uid){
-    let user=await (await request('https://openidconnect.googleapis.com/v1/userinfo')).json()
-    if(g!==generation)return
-    if(!user.sub||!user.email)throw Error('profile')
-    uid=user.sub;email=user.email
+   let c=JSON.parse(localStorage.getItem('mizan27:'+u.id)||'null')
+   if(c){switchTo(c.raw);active=true;rev=c.rev;dirty=c.dirty;status(c.dirty?'Pending changes':'Checking account…')}
+  }catch{status('Local account data unavailable. Review account copy.')}
+  channel=client.channel('planner-'+u.id).on('postgres_changes',{event:'*',schema:'public',table,filter:'owner_id=eq.'+u.id},()=>schedule(250)).subscribe()
+  run()
+ }
+ function accept(raw,version){
+  localStorage.setItem('mizan27:'+user.id,JSON.stringify({raw,rev:version,dirty:false}))
+  active=true;rev=version;dirty=false;conflict=null
+ }
+ function review(row){
+  if(row)parseBackup(row.payload)
+  conflict={row,local:JSON.stringify(db)}
+  status('Choose a copy · sync paused')
+  if(!box.open||accountOpen())panel()
+ }
+ function other(){if(conflict?.row)downloadText('Mizan-account.json',conflict.row.payload,'application/json')}
+ function choose(upload){
+  if(!conflict||working)return
+  if(conflict.row&&!confirm(upload?'Replace your entire account copy with this device’s data?':'Load your account copy instead of the current planner?'))return
+  run(upload)
+ }
+ async function run(choice=null){
+  if(!user||!client)return
+  if(working){again=true;return}
+  if(conflict&&choice===null)return
+  working=true
+  let ticket=epoch,id=user.id,first=!active,prior=conflict
+  try{
+   let {data:row,error}=await client.from(table).select('*').eq('owner_id',id).maybeSingle()
+   if(ticket!==epoch)return
+   if(error)throw error
+   let raw=JSON.stringify(db),version=row?.revision||null
+   if(choice!==null){
+    if(!prior||prior.local!==raw||(prior.row?.revision||null)!==version)return review(row)
+    if(!choice&&row){
+     localStorage.setItem('mizanUndo:'+id,raw);previousCopy=active?raw:null
+     switchTo(row.payload);accept(row.payload,version)
+    }
+   }else if(!active){
+    if(row&&row.payload===raw)accept(raw,version)
+    else if(row&&!localStorage.mizan27&&!box.open){switchTo(row.payload);accept(row.payload,version)}
+    else return review(row)
+   }else if(version!==rev){
+    if(row&&row.payload===raw)accept(raw,version)
+    else if(dirty||!row)return review(row)
+    else if((box.open&&!accountOpen())||['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)){status('Update waiting · finish editing');schedule(3000);return}
+    else{switchTo(row.payload);accept(row.payload,version)}
    }
-   let f=await remote()
-   if(g!==generation)return
-   let local=json(),same=f.raw===local
-   let known=localStorage.getItem('mizanLastGoogle')===uid+'|'+f.rev&&!!f.rev
-   let approved=choice!==null&&selected&&selected.rev===f.rev&&selected.raw===f.raw&&selected.local===local
-   if(!same&&!approved&&!(choice===null&&(wasLive?base===f.rev:known))){
-    review={...f,local};live=false;status('Choose which copy to use · sync paused');return
+   if(choice===true||dirty){
+    parseBackup(raw)
+    let q=client.from(table)
+    let res=await (row?q.update({payload:raw}).eq('owner_id',id).eq('revision',version):q.insert({payload:raw})).select('revision').maybeSingle()
+    if(ticket!==epoch)return
+    if(res.error&&res.error.code!=='23505')throw res.error
+    if(!res.data){conflict=null;status('Account changed · checking again');again=true;return}
+    accept(raw,res.data.revision)
+    if(raw!==JSON.stringify(db))persist()
    }
-   let rev=f.rev,used=local
-   if(!same&&approved&&!choice){
-    let b=parseBackup(f.raw)
-    localStorage.setItem('mizanBeforeGoogle',local)
-    localStorage.setItem('mizan27',f.raw)
-    previousCopy=local;db=b;migrateExtras();applyLook();view(mode);used=json()
-   }else if(!same){rev=await upload(f,local)}
-   if(g!==generation)return
-   localStorage.setItem('mizanLastGoogle',uid+'|'+rev)
-   review=null;live=true;base=rev;status('Synced · '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}))
-   if(json()!==used)queue()
-  }catch(e){
-   if(g!==generation)return
-   live=false;review=null
-   if(['401','expired'].includes(e.message))logout('Session expired · sign in again')
-   else status(e.message==='duplicates'?'Multiple Drive copies · sync paused':e.message==='403'?'Check Drive API and account access': 'Sync paused · check connection and retry')
-  }finally{
-   if(g===generation){working=false;if(first||box.open&&el('gsNote'))panel()}
+   if(!dirty)status('Synced · '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}))
+   if(choice!==null&&accountOpen())box.close()
+  }catch(e){if(ticket===epoch)status('Sync paused · check connection and retry')}
+  finally{
+   if(ticket===epoch){
+    working=false
+    if((first||choice!==null)&&accountOpen())panel()
+    if(again){again=false;schedule(350)}
+   }
   }
  }
- function choose(useLocal){
-  if(!review)return
-  if(review.raw&&!confirm(useLocal?'Replace the Drive copy with this browser’s data?':'Replace this browser’s entries with the Drive copy?'))return
-  sync(false,useLocal)
+ async function logout(){
+  if(working){status('Please wait for sync to finish');return}
+  if(dirty){status('Unsynced changes · sync or download a backup before signing out');if(!confirm('Discard unsynced account changes on this device and sign out?'))return}
+  const id=user.id
+  epoch++;clearTimeout(timer)
+  dirty=false;let result=await client.auth.signOut({scope:'local'})
+  if(result.error){status('Sign-out failed · retry');return}
+  localStorage.removeItem('mizan27:'+id);localStorage.removeItem('mizanUndo:'+id);location.reload()
  }
- function exportOther(){if(review?.raw)downloadText('Mizan-Drive-copy.json',review.raw,'application/json')}
- if(typeof window!=='undefined'&&window.addEventListener){
-  window.addEventListener('storage',e=>{if(e.key==='mizan27'&&token)logout('Other tab changed · reload before editing')})
-  window.addEventListener('online',()=>{if(token&&live)sync()})
-  window.addEventListener('focus',()=>{if(token&&live&&!working)sync()})
+ async function start(){
+  if(!url||loading||client)return
+  loading=true
+  try{
+   if(!window.supabase)await new Promise((resolve,reject)=>{
+    let s=document.createElement('script')
+    s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js'
+    s.crossOrigin='anonymous';s.integrity='sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p'
+    s.onload=resolve;s.onerror=reject;document.head.appendChild(s)
+   })
+   client=window.supabase.createClient(url,key,{auth:{flowType:'pkce',storageKey:'mizan-session',detectSessionInUrl:false}})
+   client.auth.onAuthStateChange((event,session)=>{
+    if(event==='SIGNED_OUT'&&user){epoch++;if(!dirty){localStorage.removeItem('mizan27:'+user.id);localStorage.removeItem('mizanUndo:'+user.id)}location.reload()}
+    else if(session?.user)setTimeout(()=>connect(session.user),0)
+   })
+   status('Saved on device')
+   if(accountOpen())panel()
+   window.addEventListener('online',()=>schedule())
+   window.addEventListener('focus',()=>schedule())
+   setInterval(()=>{if(user&&!document.hidden&&!working&&!conflict)run()},60000)
+  }catch{status('Offline · tap to retry')}
+  finally{loading=false}
  }
- return {panel,login,queue,choose,sync,disconnect,setup,exportOther,logout}
+ return {panel,persist,start,run,logout,choose,other}
 })()
 
 const paths=['M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z','M2 20h20M3 16h18M7 16a5 5 0 0 1 10 0M12 2v5M4 7l2 2M20 7l-2 2','M12 7a5 5 0 1 0 .01 0M12 1v2M12 21v2M1 12h2M21 12h2M4 4l2 2M18 18l2 2M4 20l2-2M18 6l2-2','M2 18h20M6 21h12M6 18a6 6 0 0 1 12 0M12 2v6m-3-3 3 3 3-3M4 9l2 2M20 9l-2 2','M12 21C-10 7 6-3 12 7C18-3 34 7 12 21ZM3 13h5l2-3 3 6 2-3h6','M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14','M2 5h14v14H2ZM16 10l6-4v12l-6-4','M3 5h18v16H3ZM3 10h18M8 3v4M16 3v4','M4 6h16M4 12h16M4 18h16M9 4v4M15 10v4M8 16v4','M15 6l-6 6 6 6','M9 6l6 6-6 6','M4 20v-6M11 20V4M18 20V9']
@@ -1038,7 +1064,7 @@ function animateAvg(from,to){
  frame(begin)
 }
 function goals(){box.close();modal('Daily targets','<p>Changes apply to new entries. Logged values keep their original targets.</p><form>'+Object.entries(targets).map(([i,t])=>'<label>'+names[i]+' '+t[3]+' '+t[2]+'<input required type="number" step="any" min="0" name="'+i+'" value="'+limit({},i)+'"></label>').join('')+'<label>Health · strength minutes for full training credit<input required type="number" min="1" step="any" name="lift" value="'+esc(db.liftGoal||30)+'"></label><button class="active">Save targets</button></form>');box.querySelector('form').onsubmit=e=>{e.preventDefault();for(let x of Object.values(db.days))for(let [i,[m]] of Object.entries(targets))if(x[m])x['goal'+i]=x['goal'+i]??limit(x,i);for(let x of Object.values(db.days))if(x[4])x.liftGoal=x.liftGoal??(db.liftGoal||30);db.limits=Object.fromEntries(new FormData(e.target));db.liftGoal=+db.limits.lift||30;delete db.limits.lift;box.close();save();view(mode)}}
-function save(){try{localStorage.mizan27=JSON.stringify(db);queueCloud()}catch{statusLine.textContent='Unsaved · Download backup in Settings';if(!warned){warned=true;alert('Storage full or disabled. Download a backup.')}}}
+function save(){try{MizanSync.persist()}catch{statusLine.textContent='Unsaved · Download backup in Settings';if(!warned){warned=true;alert('Storage full or disabled. Download a backup.')}}}
 function startDay(){return Math.min(358,Math.floor(d/7)*7)}
 function go(i){d=Math.max(0,Math.min(364,i));view(mode)}
 let slide17Index=0,drag17=null,skip17=0,first17=true
@@ -1382,16 +1408,16 @@ function debts(m,available){
 }
 
 applyLook()
-let pending=null,restoreSeq=0,driveVersion=null,driveDoc='',busy=false,autoCloud=false,cloudTimer,cloudMessage='',previousCopy=null,pendingRev=null
-try{driveVersion=localStorage.getItem('mizanDriveRevision')}catch{}
-function keepRev(){try{if(driveVersion)localStorage.setItem('mizanDriveRevision',driveVersion);else localStorage.removeItem('mizanDriveRevision')}catch{}}
-const hosted=()=>typeof google!=='undefined'&&!!google.script?.run
+let pending=null,restoreSeq=0,cloudMessage='',previousCopy=null,pendingRev=null
+
+
+
 function showPanel(title,html){if(box.open)box.close();modal(title,html)}
 function settings(){showPanel('Settings',`<button class="name17" onclick="nameForm17()"><span><small>Display name</small>${esc(display17())}</span><b>Edit name</b></button><div class="settingsGrid"><button onclick="box.close();looks()">Themes & motion</button><button onclick="goals()">Daily targets</button></div><button class="monthly" onclick="editLayout()">↕ Edit daily layout</button><label>Weight goal (kg)<input type="number" min="1" value="${esc(db.goal)}" onchange="if(+this.value>0){db.goal=+this.value;save();view(mode)}"></label><h3>Backup & restore</h3>
  <small>Backups include private journal, health and finance entries. Keep your file private.</small>
  <button class="active monthly" onclick="backup()">↓ Download backup (.json)</button>
  <button class="monthly" onclick="restoreMenu()">↑ Restore backup</button>
- <button class="monthly" onclick="connections()">Connections · Space, Library & Drive ↗</button>
+ <button class="monthly" onclick="connections()">Connections · Space, Library & Claude ↗</button>
  <small id="exportInfo" role="status">Saved in this browser when storage is available.</small>`)}
 function downloadText(name,raw,type='application/json'){
  let url=URL.createObjectURL(new Blob([raw],{type})),a=document.createElement('a')
@@ -1400,7 +1426,7 @@ function downloadText(name,raw,type='application/json'){
 function backup(){downloadText('Mizan-2027-'+new Date().toISOString().slice(0,19).replace(/:/g,'-')+'.json',JSON.stringify(db,null,2));let info=document.getElementById('exportInfo');if(info)info.textContent='Check Downloads for your JSON file.'}
 function restoreMenu(){
  pending=null;pendingRev=null;restoreSeq++
- showPanel('Restore backup',`<p>Choose your Mizan JSON from Downloads or Google Drive.</p><input type="file" aria-label="Select backup" accept=".json,application/json,text/plain" onchange="restore(this.files[0])">
+ showPanel('Restore backup',`<p>Choose your Mizan JSON from Downloads.</p><input type="file" aria-label="Select backup" accept=".json,application/json,text/plain" onchange="restore(this.files[0])">
  <details><summary>Or paste backup text</summary><textarea id="pasteData" rows="4"></textarea><button onclick="previewBackup(document.getElementById('pasteData').value)">Check backup</button></details>
  <div id="reviewData" role="status">Choose a file to enable Restore.</div>
  <button class="active monthly" id="restoreOK" disabled onclick="confirmRestore()">OK · Restore now</button>
@@ -1433,16 +1459,16 @@ async function restore(f){
  try{let text=await f.text();if(ticket===restoreSeq)previewBackup(text)}catch{info.textContent='Could not read file. Try pasting its JSON text.'}
 }
 function confirmRestore(){
- if(!pending)return;if(busy){document.getElementById("reviewData").textContent="Drive is saving. Try Restore again after it finishes.";return}
+ if(!pending)return
  let old=db,prior=JSON.stringify(db)
  try{
  db=pending;migrateExtras();applyLook();view(mode)
- localStorage.mizan27=JSON.stringify(db)
+ MizanSync.persist()
  }catch{
  db=old;applyLook();view(mode);document.getElementById('reviewData').textContent='Restore failed. Check browser storage and file format. Your previous entries are still active.';return
  }
- GDrive.logout();autoCloud=false;clearTimeout(cloudTimer);driveVersion=pendingRev;keepRev();previousCopy=prior;pending=null;pendingRev=null
- showPanel('Restore complete','<p>Your entries have been restored. Drive auto-backup is paused.</p><button class="active monthly" onclick="box.close()">OK</button><button class="monthly" onclick="restoreMenu();previewBackup(previousCopy)">Undo · review previous data</button>')
+ previousCopy=prior;pending=null;pendingRev=null
+ showPanel('Restore complete','<p>Your entries have been restored.</p><button class="active monthly" onclick="box.close()">OK</button><button class="monthly" onclick="restoreMenu();previewBackup(previousCopy)">Undo · review previous data</button>')
 }
 function aiText(span=365){
  let data=recordedDays(db,span===365?0:Math.max(0,d-span+1),span===365?364:d).map(i=>{
@@ -1459,7 +1485,7 @@ async function shareJson(){
  let f=new File([JSON.stringify(db)],'Mizan-2027.json',{type:'application/json'})
  if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f],title:'Mizan 2027'});return}
  }catch(e){if(e.name==='AbortError')return}
- backup();cloudStatus('Share unavailable. Upload the downloaded JSON to Drive manually.')
+ backup();cloudStatus('Share unavailable. Upload the downloaded JSON manually.')
 }
 function cloudStatus(msg){
  cloudMessage=msg
@@ -1486,48 +1512,48 @@ function connections(){
  let destinations=[
  ['ChatGPT Space','Open ChatGPT','https://chatgpt.com/','#196c5b','M3 6h7l2 3h9v11H3Z'],
  ['ChatGPT Library','Open Library','https://chatgpt.com/library','#6356b1','M4 4v16M9 4v16M14 5l5 15'],
- ['Google Drive','Open Drive','https://drive.google.com/drive/my-drive','#2365b6','M8 3h8l7 13-4 5H5l-4-5ZM8 3l7 13M16 3L5 21M1 16h22'],
+
  ['Claude Projects',pinned?'Saved project':'Choose a project',pinned||'https://claude.ai/projects','#ae522d','M12 2v20M2 12h20M5 5l14 14M5 19L19 5']]
- showPanel('Connections',`<div class="connect10"><button class="monthly" onclick="GDrive.panel()">Google account &amp; sync</button>
- <small>${hosted()?(autoCloud?'Drive auto-save enabled':'Drive web app · manual save'):'Local planner · manual backup'} · Links open separately</small>
+ showPanel('Connections',`<div class="connect10">
+ <small>Links open separately. Account sync is managed above.</small>
  <div class="dest13">${destinations.map(([name,desc,url,c,path])=>'<a target="_blank" rel="noopener noreferrer" style="--tone:'+c+'" href="'+esc(url)+'"><i><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"><path d="'+path+'"/></svg></i><b>'+name+' ↗</b><small>'+desc+'</small></a>').join('')}</div>
- <small>Opening a link sends no entries. Use your own Library and Drive account. Copy a summary to update Space or Claude manually.</small>
+ <small>Opening a link sends no entries. Use your own Library account. Copy a summary to update Space or Claude manually.</small>
  <div class="review13"><b>Review before sharing</b>
  <select aria-label="Summary period" onchange="document.getElementById('preview13').value=aiText(+this.value);document.getElementById('copy13').textContent=''"><option value="7">7 days ending ${key(d)}</option><option value="1">Selected day</option><option value="30">Last 30 days to selection</option><option value="365">All of 2027</option></select>
  <textarea aria-label="Editable summary" id="preview13">${esc(aiText(7))}</textarea>
  <small>Logged days only · No notes or finance. Edit before copying.</small>
  <div class="settingsGrid"><button class="active" onclick="copy13()">Copy summary</button><button onclick="downloadText('Mizan-summary.txt',document.getElementById('preview13').value,'text/plain')">Save TXT</button></div><small role="status" id="copy13"></small></div>
  <div class="settingsGrid"><button onclick="backup()">↓ Backup JSON</button><button onclick="restoreMenu()">↑ Restore</button></div>
- <h3>Google Drive</h3><small>Full backups contain all personal entries. Do not share a public link.</small>
- <button class="monthly" onclick="shareJson()">Share backup · choose Drive</button><button class="monthly" onclick="restoreMenu()">Restore from phone / Drive</button>
- ${hosted()?`<div class="privateSync"><b>Private Drive web app</b><p>Save creates or updates a JSON backup and a private Google Doc with all entries, including finance and notes. Changes flow from this planner to Drive.</p>
- <button class="active monthly" onclick="sendCloud()">Save all to Drive</button><button class="monthly" onclick="getCloud()">Review Drive backup</button>
- <label class="row"><input type="checkbox" style="width:auto" ${autoCloud?'checked':''} onchange="autoCloud=this.checked;if(autoCloud)sendCloud();else{clearTimeout(cloudTimer);connections()}">Auto-save edits while open</label>
- ${driveDoc?'<a target="_blank" rel="noopener" href="'+esc(driveDoc)+'">Open private Google Doc ↗</a>':''}</div>`:`<details><summary>Set up automatic Drive backup</summary><ol><li>Download the current JSON backup. Open <a href="https://chatgpt.com/library" target="_blank" rel="noopener">Mizan-Drive.gs</a> as text.</li><li>In <a target="_blank" rel="noopener" href="https://script.google.com/home/projects/create">Google Apps Script</a>, replace Code.gs with the complete companion code and save.</li><li>Deploy → New deployment → Web app. Execute as Me. Set access to Only myself. Authorize and open the deployment URL.</li><li>Restore your JSON in that web app. Use Save all to Drive, then enable auto-save there.</li></ol>Keep using the private web app for synced edits. This offline copy has no Google session.</details>`}
+ <button class="monthly" onclick="MizanSync.panel()">Account &amp; sync</button>
+
+
+
+
+
  <p id="cloudMsg" role="status">${esc(cloudMessage)}</p>
  <details><summary>Choose a Claude project</summary><p>Paste a project link to save it in this browser. Clear it and save to remove.</p><input id="project13" aria-label="Claude project URL" value="${esc(pinned)}" oninput="this.setCustomValidity('')" placeholder="https://claude.ai/project/…"><button class="monthly" onclick="pin13()">Save link</button></details>
- <details><summary>Use Drive in ChatGPT or Claude</summary><p>After saving from the web app, connect Drive separately and select “Mizan 2027 · Private data” only if you want the full record included. Edits do not flow back.</p><a target="_blank" rel="noopener" href="https://help.openai.com/en/articles/10929079">ChatGPT setup</a> · <a target="_blank" rel="noopener" href="https://support.claude.com/en/articles/10166901">Claude setup</a></details>
+
  <button class="monthly" onclick="settings()">Back to settings</button></div>`)
 }
-function queueCloud(){GDrive.queue();clearTimeout(cloudTimer);if(autoCloud&&hosted())cloudTimer=setTimeout(sendCloud,3500)}
-function cloudFail(e){busy=false;autoCloud=false;clearTimeout(cloudTimer);cloudStatus('Drive paused · '+String(e.message||e));if(document.getElementById('cloudMsg'))connections()}
-function sendCloud(){
- if(!hosted()||busy)return
- clearTimeout(cloudTimer);let json=JSON.stringify(db),report;try{report=fullText()}catch(e){cloudFail(e);return}busy=true;cloudStatus('Saving to Drive…')
- google.script.run.withFailureHandler(cloudFail).withSuccessHandler(res=>{
- busy=false;driveVersion=res.version;keepRev();driveDoc=res.url;if(res.partial){cloudFail('JSON backup saved. Google Doc update failed. Retry Save all to Drive.');return}cloudStatus('Drive saved · '+new Date().toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata'})+' IST')
- if(document.getElementById('cloudMsg'))connections()
- if(json!==JSON.stringify(db))queueCloud()
- }).storeMizan(json,report,driveVersion)
-}
-function getCloud(){
- if(!hosted()||busy)return
- busy=true;autoCloud=false;clearTimeout(cloudTimer);cloudStatus('Checking Drive…')
- google.script.run.withFailureHandler(cloudFail).withSuccessHandler(res=>{
- busy=false;if(!res){cloudStatus('No Drive backup yet.');return}
- driveDoc=res.url;restoreMenu();previewBackup(res.raw,res.version)
- }).loadMizan()
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 const types=['Needs','Savings','Wants','Income'],pct=[50,30,20],inr=n=>(n<0?'−':'')+'₹'+(Math.abs(n)/100).toLocaleString('en-IN',{maximumFractionDigits:2})
 function validLedger(a){return Array.isArray(a)&&a.every(t=>t&&Number.isInteger(t.k)&&t.k>=0&&t.k<4&&Number.isInteger(t.i)&&t.i>=0&&t.i<365&&Number.isSafeInteger(t.v)&&t.v>0&&t.v<=99999999999&&(t.source==null||typeof t.source==='string')&&typeof t.note==='string')}
 function totals(m){
@@ -1936,5 +1962,6 @@ document.addEventListener('pointermove',e=>{
  btn.style.setProperty('--my',(e.clientY-b.top)+'px')
 },{passive:true})
 view(0)
+MizanSync.start()
 </script></html>
 
