@@ -263,3 +263,23 @@ html[data-shade=night] #app .moduleH section:not(.wallet,.ridge,.main16,.studioN
 }
 @media(max-width:630px){#app .scenery{mask-image:linear-gradient(transparent,#000 24%)}}
 #app .logoH i.hayatMark{display:grid;place-items:center;line-height:0;padding:0;background:none}#app .logoH i.hayatMark svg{display:block}
+
+/* Monthly bill totals */
+#app .debts{container-type:inline-size}
+#app .debts .billFigures{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0 14px}
+#app .debts .billFigures>div{display:flex;flex-direction:column;justify-content:space-between;min-width:0;padding:14px;gap:7px;border:1px solid var(--edge);border-radius:17px;box-shadow:inset 0 1px 0 #ffffff09;background:linear-gradient(130deg,color-mix(in srgb,var(--tone) 7%,var(--paper)),var(--paper));--tone:#659bef}
+#app .debts .billFigures>div:nth-child(2){--tone:#a58af4}
+#app .debts .billFigures>div:nth-child(3){--tone:#efa73e}
+#app .debts .billFigures>div:last-child{--tone:#28c597}
+#app .debts .billFigures>div.shortfall{--tone:#ef6877}
+#app .billFigures small{display:flex;align-items:center;gap:7px;color:var(--soft);font:600 12px/1.4 var(--sans);margin:0}
+#app .billFigures small:before{content:'';width:7px;height:7px;border-radius:50%;background:var(--tone);flex:none}
+#app .billFigures strong{font:750 clamp(16px,5cqi,21px)/1.3 var(--sans);letter-spacing:-.025em;font-variant-numeric:tabular-nums;color:var(--ink);margin:0}
+@container (min-width:680px){#app .debts .billFigures{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@container (max-width:360px){#app .debts .billFigures>div{padding:12px 10px}#app .billFigures small{font-size:11.5px;gap:5px}}
+@container (max-width:420px){#app .debts .wideAmounts{grid-template-columns:1fr}#app .debts .wideAmounts>div{flex-direction:row;align-items:center;flex-wrap:wrap}}
+@container (max-width:280px){#app .debts .billFigures{gap:7px}#app .billFigures small{font-size:11px}#app .billFigures strong{font-size:14px}}
+@container (max-width:485px){
+ #app .debts>.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ #app .debts>.row button{width:100%;margin:0;padding:10px 4px;font-size:13px}
+}
