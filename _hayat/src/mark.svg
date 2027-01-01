@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 440">
+ <defs>
+  <radialGradient id="emerald" cx="0%" cy="100%" r="115%">
+   <stop stop-color="#208557"/><stop offset=".65" stop-color="#10422d"/><stop offset="1" stop-color="#091c13"/>
+  </radialGradient>
+  <linearGradient id="fold" x1="0" y1="0" x2="1" y2="1">
+   <stop stop-color="#f0f9f7"/><stop offset=".5" stop-color="#9ca69c"/><stop offset=".84" stop-color="#e5ece5"/>
+  </linearGradient>
+ </defs>
+ <rect width="440" height="440" fill="url(#emerald)"/>
+ <g transform="translate(-394 -548)">
+  <path d="M520 828Q572 699 713 713L695 744Q605 781 563 856Z" fill="url(#fold)"/>
+  <path fill="#effaf8" d="M614.5 606C621 658 667 681 713 713C628 714 564 765 534 837Q503 823 470 822Q457 752 514 716C569 682 608 657 614.5 606ZM563 855C597 782 664 735 744 741Q769 778 758 822C687 827 636 867 614.5 930Q600 885 563 855Z"/>
+ </g>
+</svg>

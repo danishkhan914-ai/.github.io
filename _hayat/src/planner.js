@@ -567,10 +567,12 @@ function applyLook(){
  root.dataset.look=z[0];root.dataset.style=z[1];root.dataset.shade=z[2]?'night':'day';root.dataset.motion=db.still?'off':'on'
  root.dataset.glass=db.glass===false?'off':'on'
  let v=(z[3]+' '+z[4]).split(' ')
+ if(z[2])v.splice(0,6,'000000','090a0a','f4f6f6','b6bdbc','303433','181b1b')
+ document.querySelector('meta[name=theme-color]')?.setAttribute('content',z[2]?'#000000':'#145d50')
  ;['bg','paper','ink','soft','line','tint','accent','wash','deep','c0','c1','c2','c3'].forEach((k,i)=>root.style?.setProperty('--'+k,'#'+v[i]))
  window.hayatRefresh?.();document.querySelectorAll('.shadeToggle').forEach(b=>{
- let txt=z[2]?'☀':'☾',name=z[2]?'Switch to light mode':'Switch to dark mode'
- b.textContent=b.id==='themeMode'?txt+(z[2]?' Light':' Dark'):txt;b.title=name;b.setAttribute('aria-label',name)
+ let txt=z[2]?'☀':'☾',name=z[2]?'Switch to light mode':'Switch to AMOLED dark mode'
+ b.textContent=b.id==='themeMode'?txt+(z[2]?' Light':' AMOLED'):txt;b.title=name;b.setAttribute('aria-label',name)
  })
 }
 let findTheme='',styleChoice='All'
@@ -586,13 +588,13 @@ function redrawThemes(reveal=false){
  let node=document.querySelector('#themeTiles')
  if(!node)return
  node.innerHTML=themeTiles()
- document.getElementById('themeName').textContent=visibleSkin()[0]+' · '+(darkNow()?'Dark':'Light')
+ document.getElementById('themeName').textContent=visibleSkin()[0]+' · '+(darkNow()?'AMOLED':'Light')
  if(reveal)node.querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest'})
 }
 function switchMode(){db.nightMode=!darkNow();applyLook();save();redrawThemes()}
 function looks(){
  findTheme='';styleChoice='All'
- modal('Themes',`<div class="themeControls"><div class="row"><b id="themeName">${visibleSkin()[0]} · ${darkNow()?'Dark':'Light'}</b><button class="end shadeToggle" id="themeMode" onclick="switchMode()">${darkNow()?'☀ Light':'☾ Dark'}</button><button onclick="randomTheme()">⤨ Random</button></div>
+ modal('Themes',`<div class="themeControls"><div class="row"><b id="themeName">${visibleSkin()[0]} · ${darkNow()?'AMOLED':'Light'}</b><button class="end shadeToggle" id="themeMode" onclick="switchMode()">${darkNow()?'☀ Light':'☾ AMOLED'}</button><button onclick="randomTheme()">⤨ Random</button></div>
  <div class="row"><input id="themeFind" type="search" aria-label="Find theme" placeholder="Search 100 themes" oninput="findTheme=this.value;redrawThemes()"><select aria-label="Filter styles" id="themeStyle" onchange="styleChoice=this.value;redrawThemes()"><option value="All">All styles</option>${[...new Set(skins.map(t=>t[1]))].map(n=>'<option>'+n+'</option>').join('')}</select></div></div>
  <div class="swatches" id="themeTiles">${themeTiles()}</div>
  <label>Change theme daily · IST<select onchange="setRotation(this.value)"><option value="fixed">Keep this theme</option><option value="sequence" ${db.rotateLook&&!db.shuffleOrder?'selected':''}>Daily · in order</option><option value="shuffle" ${db.rotateLook&&db.shuffleOrder?'selected':''}>Daily · shuffled</option></select></label>

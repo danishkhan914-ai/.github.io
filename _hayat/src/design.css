@@ -245,3 +245,21 @@ display:inline-flex;align-items:center;gap:8px;justify-content:center;padding:0;
  .metricH svg:last-child{display:none}
  #app .dateH i{bottom:1px}
 }
+
+.hayatMark{display:block;overflow:hidden;border-radius:26%;box-shadow:inset 0 0 0 1px #ffffff12}
+.hayatMark svg{display:block}
+html[data-shade=night],html[data-shade=night] body{background:#000!important;color-scheme:dark;--cardShadow:0 0 0 1px #ffffff07;--ice:#080909eb}
+html[data-shade=night] #app .mast{background:#000;border-color:#202323}
+html[data-shade=night] .hayatMark{outline:1px solid #ffffff26}
+html[data-shade=night] #app .welcome{background:#020706}
+html[data-shade=night] #app .atmosphere{background:linear-gradient(90deg,#020706 24%,transparent 74%),linear-gradient(0deg,#03060855,#01071366)}
+html[data-shade=night] #app :is(.cardH,.totalsH){background:linear-gradient(132deg,#0c0d0d,#050606);border-color:#222525}
+html[data-shade=night] #app .moduleH section:not(.wallet,.ridge,.main16,.studioNew){border-color:#242626}
+@media(max-width:800px){
+ html[data-shade=night] #app .routes{background:#030303f5;border-color:#262929}
+}
+@media(max-width:630px){
+ html[data-shade=night] #app .atmosphere{background:linear-gradient(174deg,#020706 0%,#020706 34%,#02070633 76%)}
+}
+@media(max-width:630px){#app .scenery{mask-image:linear-gradient(transparent,#000 24%)}}
+#app .logoH i.hayatMark{display:grid;place-items:center;line-height:0;padding:0;background:none}#app .logoH i.hayatMark svg{display:block}

@@ -1,3 +1,4 @@
+import mark from "./mark.svg?raw"
 import React,{useState,useEffect,memo} from 'react'
 import {createRoot} from 'react-dom/client'
 import {flushSync} from 'react-dom'
@@ -9,7 +10,7 @@ const kinds=[['Islamic',MoonStar],['Discipline',ListChecks],['Health',HeartPulse
 const panelIcons=[MoonStar,ListChecks,BookOpen,NotebookPen,HeartPulse,Clapperboard]
 function Tool({icon:Icon,label,onClick,children,styleName=''}){return <button type="button" className={'tool '+styleName} title={label} aria-label={label} onClick={onClick}><Icon/>{children}</button>}
 function Branding(){return <button className="logoH" onClick={()=>view(0)}>
- <svg viewBox="0 0 32 32" fill="currentColor"><path d="M18 2A14 14 0 1 0 30 20A13 13 0 0 1 18 2"/><path fill="#d7a448" d="M23 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/></svg>
+ <i className="hayatMark" aria-hidden="true" dangerouslySetInnerHTML={{__html:mark}}/>
  <span>Hayat<small>Planner 2027</small></span></button>}
 function Header({state:{page,night,name}}){
  const [auth,setAuth]=useState({signed:false,text:'Email sign-in'})
@@ -22,7 +23,7 @@ function Header({state:{page,night,name}}){
  </div>
  <div className="tools">
  <Tool label="Themes" icon={Palette} onClick={()=>looks()}/>
- <Tool label={night?'Switch to light mode':'Switch to dark mode'} icon={night?Sun:Moon} onClick={()=>switchMode()}/>
+ <Tool label={night?'Switch to light mode':'Switch to AMOLED dark mode'} icon={night?Sun:Moon} onClick={()=>switchMode()}/>
  <Tool label="Settings" icon={SlidersHorizontal} onClick={()=>settings()}/>
  <button className="account" onClick={()=>openAccount()} title={auth.text} aria-label={'Account and sync · '+auth.text}>
  {auth.signed?<b>{name.slice(0,1).toUpperCase()}</b>:<UserRound/>}<span>{auth.signed?'Account':'Sign in'}</span>
