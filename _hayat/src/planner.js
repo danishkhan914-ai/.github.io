@@ -231,7 +231,78 @@ function orderKeys(group){
  let order=db['order'+group]
  return [...new Set([...(Array.isArray(order)?order:[]),...ids])].filter(id=>ids.includes(id))
 }
-function shown(group){return orderKeys(group).filter(k=>k[0]==='b'||customFor(d).some(h=>'c'+h.id===k))}
+function activeBase(id,day){
+ const changes=db.disciplineChanges?.[id];if(!changes)return true
+ for(let j=day;j>=0;j--)if(Object.hasOwn(changes,j))return !!changes[j]
+ return true
+}
+function setBase(id,enabled){
+ db.disciplineChanges??={}
+ const changes=db.disciplineChanges[id]??={}
+ for(const j of Object.keys(changes))if(+j>=d)delete changes[j]
+ changes[d]=enabled
+ box.close();save();view(0)
+}
+function inactiveBase(){return Object.keys(targets).map(Number).filter(i=>!activeBase(i,d))}
+function restoreBase(){
+ modal('Removed habits',inactiveBase().map(i=>`<button class="monthly" onclick="setBase(${i},true)">${names[i]} · Restore from ${short(d)}</button>`).join(''))
+}
+function disciplineInfo(key){
+ const c=key[0]==='c',id=+key.slice(1),h=c?db.custom[id]:null
+ const t=c?null:targets[id],field=c?'custom'+id:t[0]
+ const unit=c?h.unit:t[2],name=c?h.name:names[id]
+ return {c,id,h,t,field,name,unit,note:c?field:id}
+}
+function disciplineRow(key){
+ const {c,id,h,t,field,name,unit,note}=disciplineInfo(key)
+ const goal=c?(h.max?'≤':'≥')+' '+h.goal:t[3]+' '+limit(r,id)
+ const title=h?.check?'Yes / No':goal+' '+unit
+ const input=h?.check?'':`<label class="qtyD"><input type="number" min="0" step="${!c&&[8,13,18].includes(id)?1:'any'}" inputmode="${!c&&[8,13,18].includes(id)?'numeric':'decimal'}" placeholder="—" aria-label="${esc(c?name+' '+unit:metrics[field])}" value="${esc(r[field])}" ${c?'data-field="'+field+'"':'data-sync="'+field+'"'} oninput="disciplineInput(this,'${key}')"><span>${esc(!c&&id===18?'meals':unit)}</span></label>`
+ return `<div class="disciplineD" data-habit="${key}">
+ <div class="dHead"><strong>${esc(name)}</strong>${noteBtn(note)}<button class="trashD" aria-label="Delete entry or remove ${esc(name)}" onclick="entryMenu('${key}')"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg></button></div>
+ <div class="dLine"><small>${esc(title)}</small><span class="dState"></span></div>
+ <div class="dControls">${input}<button onclick="answerD('${key}',1)" aria-label="${esc(name)} Yes">Yes</button><button onclick="answerD('${key}',-1)" aria-label="${esc(name)} No">No</button></div>
+ ${r['memo'+note]?'<small class="dNote">'+esc(r['memo'+note])+'</small>':''}</div>`
+}
+function disciplineInput(el,key){
+ const {c,field,id}=disciplineInfo(key)
+ delete r['answer'+key]
+ if(!c)return updateEntry(el,field)
+ if(el.value<0)el.value=0
+ r[field]=el.value;save();paint()
+}
+function answerD(key,v){
+ const {h,field}=disciplineInfo(key)
+ if(h?.check){const a=v===1?'1':'0';if(r[field]===a)delete r[field];else r[field]=a}
+ else if(+r['answer'+key]===v)delete r['answer'+key]
+ else r['answer'+key]=String(v)
+ save();paint()
+}
+function paintDiscipline(){
+ for(const node of document.querySelectorAll('.disciplineD')){
+ const key=node.dataset.habit,{c,id,h,field}=disciplineInfo(key)
+ const v=c?(passed(r,h)?1:r['answer'+key]||r[field]!=null&&r[field]!==''?-1:0):state(r,id)
+ node.querySelectorAll('.dControls button').forEach((b,j)=>b.setAttribute('aria-pressed',String(v===(j?-1:1))))
+ node.querySelector('.dState').textContent=h?.check?'':r['answer'+key]?'Manual':v?'Auto':''
+ }
+}
+function entryMenu(key){
+ const {c,id,name,note,field}=disciplineInfo(key)
+ const has=r[field]!=null&&r[field]!==''||r['answer'+key]||r['memo'+note]||!c&&r['mark'+id]
+ modal(esc(name),`<p>${short(d)} · Discipline routine</p>
+ <button class="monthly warn" ${has?'':'disabled'} onclick="clearDiscipline('${key}')">Delete entry for ${short(d)}</button>
+ <small>Clears this date’s answer, amount and note${!c&&healthKeys.includes(field)?', including the linked Health value':''}. Other dates stay unchanged.${!c&&id===12?' Work logs stay saved and may still count automatically.':''}</small>
+ <button class="monthly" onclick="${c?'box.close();askRemove('+id+')':'setBase('+id+',false)'}">Remove habit${c?'…':' from '+short(d)+' onward'}</button>
+ <small>${c?'Choose which dates to remove.':'Keeps your entries. Restore it from Removed habits.'}</small><button onclick="box.close()">Cancel</button>`)
+}
+function clearDiscipline(key){
+ const {c,id,field,note}=disciplineInfo(key)
+ delete r[field];delete r['answer'+key];delete r['memo'+note]
+ if(!c){delete r['mark'+id];delete r['goal'+id];if(id===10)delete r.liftGoal}
+ box.close();save();view(0)
+}
+
+function shown(group){return orderKeys(group).filter(k=>k[0]==='b'?group||activeBase(+k.slice(1),d):customFor(d).some(h=>'c'+h.id===k))}
 function moveRoutine(g,j,step){
  let ids=shown(g),order=orderKeys(g),a=order.indexOf(ids[j]),b=order.indexOf(ids[j+step])
  if(a<0||b<0)return
@@ -243,17 +314,17 @@ function routineMeters(){
  const a=deenCount(r,d),n=8+customFor(d).filter(x=>x.deen).length,[p,t]=result(r,d)
  for(let [j,count,total] of [[1,a,n],[0,p-a,t-n]]){
  let meter=document.getElementById('routineMeter'+j)
- if(meter)meter.innerHTML='<div class="row"><span>'+count+' of '+total+' complete</span><b>'+Math.round(100*count/total)+'%</b></div>'+miniBar(100*count/total)
+ if(meter)meter.innerHTML='<div class="row"><span>'+count+' of '+total+' complete</span><b>'+Math.round(100*count/(total||1))+'%</b></div>'+miniBar(100*count/(total||1))
  }
 }
 function routine(g,prayerBlock=''){
  let ids=shown(g)
- return `<div class="routineTop" id="routineMeter${g}"></div><div class="row editRow"><button class="active" onclick="customForm(${g})">＋ Add habit</button><button class="end" onclick="moving[${g}]=!moving[${g}];view(0)">${moving[g]?'Done':'↕ Reorder'}</button></div>`+ids.map((key,j)=>{
+ return `<div class="routineTop" id="routineMeter${g}"></div><div class="row editRow"><button class="active" onclick="customForm(${g})">＋ Add habit</button><button class="end" onclick="moving[${g}]=!moving[${g}];view(0)">${moving[g]?'Done':'↕ Reorder'}</button></div>${g?'':'<small class="tipD">Enter an amount for automatic scoring or choose Yes / No. Tap a manual answer again to undo.</small>'+(inactiveBase().length?'<button onclick="restoreBase()">Removed habits ('+inactiveBase().length+')</button>':'')}`+ids.map((key,j)=>{
  let c=key[0]==='c',id=+key.slice(1),h=c?db.custom[id]:null
  let label=c?h.name:names[id]
  let tools=moving[g]?`<div class="row sortLine"><b>${esc(label)}</b><button class="end" aria-label="Move up" onclick="moveRoutine(${g},${j},-1)" ${j?'':'disabled'}>↑</button><button aria-label="Move down" onclick="moveRoutine(${g},${j},1)" ${j<ids.length-1?'':'disabled'}>↓</button></div>`:''
- let body=c?customRow(h):habit(id)+(id===1?prayerBlock:'')
- return '<div id="item'+key+'">'+(tools||body)+(c?'<div class="extraFoot"><small>'+esc(r['memocustom'+id]||'')+'</small><button class="warn" onclick="askRemove('+id+')">Delete</button></div>':'')+'</div>'
+ let body=!g?disciplineRow(key):c?customRow(h):habit(id)+(id===1?prayerBlock:'')
+ return '<div id="item'+key+'">'+(tools||body)+(c&&g?'<div class="extraFoot"><small>'+esc(r['memocustom'+id]||'')+'</small><button class="warn" onclick="askRemove('+id+')">Delete</button></div>':'')+'</div>'
  }).join('')
 }
 function askRemove(id){
@@ -262,14 +333,14 @@ function askRemove(id){
 function removeCustom(id,all){
  let h=db.custom[id];h.end=all?h.start:d
  let k='custom'+id
- for(let [i,x] of Object.entries(db.days))if(all||+i>=d){delete x[k];delete x['memo'+k]}
+ for(let [i,x] of Object.entries(db.days))if(all||+i>=d){delete x[k];delete x['answerc'+id];delete x['memo'+k]}
  if(all)h.name=''
  box.close();save();view(0)
 }
 
 migrateExtras()
 const customFor=i=>(db.custom||[]).filter(h=>h.start<=i&&i<h.end)
-const passed=(x,h)=>x['custom'+h.id]!==undefined&&x['custom'+h.id]!==''&&(h.max?+x['custom'+h.id]<=h.goal:+x['custom'+h.id]>=h.goal)
+const passed=(x,h)=>x['answerc'+h.id]?+x['answerc'+h.id]===1:x['custom'+h.id]!==undefined&&x['custom'+h.id]!==''&&(h.max?+x['custom'+h.id]<=h.goal:+x['custom'+h.id]>=h.goal)
 const templates=[['Reading','pages',10],['Stretching','min',10],['Walking','km',3],['Fibre','g',30],['Family time','min',30],['Meditation','min',5]]
 function presetHabit(i){
  let f=box.querySelector('form').elements,[name,unit,goal]=templates[i];f[0].value=name;f[1].value=unit;f[2].selectedIndex=0;f[3].value=goal;previewHabit()
@@ -279,7 +350,7 @@ function previewHabit(){
  f[1].disabled=f[3].disabled=check;f[1].closest('label').hidden=f[3].closest('label').hidden=check
  document.getElementById('sampleHabit').textContent=(f[0].value||'Your habit')+'  ·  '+(check?'Yes / No':(f[2].selectedIndex?'≤ ':'≥ ')+f[3].value+' '+f[1].value)
 }
-function chooseExtra(i,g){box.querySelectorAll('.preset button').forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)));let f=box.querySelector('form').elements;f[0].value=g?['Dua','Istighfar','Sadaqah','Durood','Ishraq'][i]:templates[i][0];if(!g){f[1].value=templates[i][1];f[3].value=templates[i][2]}previewHabit()}
+function chooseExtra(i,g){box.querySelectorAll('.preset button').forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)));let f=box.querySelector('form').elements;f[0].value=g?['Dua','Istighfar','Sadaqah','Durood','Ishraq'][i]:templates[i][0];if(!g){f[2].selectedIndex=0;f[1].value=templates[i][1];f[3].value=templates[i][2]}previewHabit()}
 function customForm(group=0){
  modal(group?'New Islamic habit':'New discipline habit','<div class="habitMaker"><small>Choose a starter or write your own.</small><div class="preset">'+(group?['Dua','Istighfar','Sadaqah','Durood','Ishraq']:templates.map(t=>t[0])).map((v,i)=>'<button onclick="chooseExtra('+i+','+group+')"><i>'+(group?['☾','✧','♡','۞','☀']:['▤','↔','↟','❧','♡','◉'])[i]+'</i>'+v+'</button>').join('')+'</div><form oninput="previewHabit()"><label>Habit name<input required maxlength="60" placeholder="Enter a habit" autofocus></label><label>Unit<input required maxlength="15" value="min" list="units"></label><datalist id="units">'+['min','hours','times','pages','km','g','L','reps'].map(u=>'<option>'+u+'</option>').join('')+'</datalist><label>How to track<select onchange="previewHabit()"><option>At least</option><option>At most</option><option selected>Yes / No</option></select></label><label>Daily target<input required type="number" min="0" step="any" value="10"></label><p class="format" id="sampleHabit"></p><small>Every day from '+short(d)+' through 31 Dec. Adds one point to the daily goal.</small><button class="active">Add to routine</button></form></div>')
  previewHabit()
@@ -289,7 +360,7 @@ function customMark(id,v){let k='custom'+id;r[k]=r[k]===v?'':v;save();view(0)}
 function checkRow(h){let k='custom'+h.id;return `<div class="habit"><div>${esc(h.name)}</div><button class="${r[k]==='1'?'yes':''}" onclick="customMark(${h.id},'1')">Yes</button><button class="${r[k]==='0'?'no':''}" onclick="customMark(${h.id},'0')">No</button>${noteBtn(k)}</div>`}
 function archiveHabit(id){if(confirm('Stop tracking from this date? Earlier days will stay unchanged.')){db.custom[id].end=d;save();view(0)}}
 function customRow(h){if(h.check)return checkRow(h);let k='custom'+h.id;return '<div class="habit"><div>'+esc(h.name)+'<small>'+(h.max?'≤ ':'≥ ')+h.goal+' '+esc(h.unit)+'</small></div><input style="width:64px" type="number" min="0" step="any" placeholder="—" aria-label="'+esc(h.name+' '+h.unit)+'" value="'+esc(r[k])+'" oninput="if(this.value<0)this.value=0;r[this.dataset.field]=this.value;save();paint()" data-field="'+k+'"><b id="flag'+h.id+'"></b>'+noteBtn(k)+'</div>'}
-function result(x,i){let c=customFor(i);return [points(x)+c.filter(h=>passed(x,h)).length,22+c.length]}
+function result(x,i){let c=customFor(i);let ids=Object.keys(targets).map(Number).filter(id=>activeBase(id,i));return [points(x,0,8)+ids.filter(id=>state(x,id)===1).length+c.filter(h=>passed(x,h)).length,8+ids.length+c.length]}
 function safeCustom(c){return Array.isArray(c)&&c.every((h,j)=>h&&h.id===j&&typeof h.name==='string'&&typeof h.unit==='string'&&Number.isFinite(h.goal)&&Number.isInteger(h.start)&&Number.isInteger(h.end))}
 let lastScore=0,lastDay=-1
 let barHistory=[]
@@ -345,10 +416,10 @@ function trendPanel(a,b){
 }
 
 function barData(i){
- const x=db.days[i], [p,t]=x?result(x,i):[0,22+customFor(i).length],islam=x?deenCount(x,i):0,disc=p-islam,den=8+customFor(i).filter(h=>h.deen).length
+ const x=db.days[i], [p,t]=x?result(x,i):[0,22+customFor(i).length-Object.keys(targets).filter(k=>!activeBase(k,i)).length],islam=x?deenCount(x,i):0,disc=p-islam,den=8+customFor(i).filter(h=>h.deen).length
  let h=health(x)
  let c=workSteps(i)
- return [[100*islam/den,islam+' / '+den+' habits'],[100*disc/(t-den),disc+' / '+(t-den)+' habits'],[h.score,h.count?h.count+' / 8 entries':'Log your day'],[c*25,c+' / 4 activities']]
+ return [[100*islam/den,islam+' / '+den+' habits'],[t===den?null:100*disc/(t-den),disc+' / '+(t-den)+' habits'],[h.score,h.count?h.count+' / 8 entries':'Log your day'],[c*25,c+' / 4 activities']]
 }
 function jumpGauge(j){
  if(j===3){workSpan=0;view(3);return}
@@ -358,7 +429,7 @@ function jumpGauge(j){
 
 function scoreBar(){
  window.hayatRefresh?.()
- for(let h of customFor(d)){if(h.check||moving[h.deen?1:0])continue;let b=document.getElementById('flag'+h.id),v=r['custom'+h.id];b.className=passed(r,h)?'yes':v?'no':'';b.textContent=passed(r,h)?'✓':v?'×':'–'}
+ for(let h of customFor(d)){if(!h.deen||h.check||moving[h.deen?1:0])continue;let b=document.getElementById('flag'+h.id),v=r['custom'+h.id];b.className=passed(r,h)?'yes':v?'no':'';b.textContent=passed(r,h)?'✓':v?'×':'–'}
 }
 document.addEventListener('click',e=>{
 let b=e.target.closest('button');if(!b||db.still||matchMedia('(prefers-reduced-motion: reduce)').matches)return
@@ -376,7 +447,7 @@ const targets={8:[1,8000,'steps','≥'],9:[6,5,'km','≥'],10:[4,1,'min','≥'],
 function limit(x,i){return +(x['goal'+i]??db.limits?.[i]??targets[i][1])}
 function state(x,i){
 if(i===1||i===5)return prayers.every(a=>x.p.includes(a)&&(i===1||x.j?.includes(a)))?1:0
-if(i in targets){let [m,,,op]=targets[i],v=x[m],t=limit(x,i);if(v==null||v==='')return i===12&&(x.w.length||x.clips?.slice(1).some(c=>c&&(c.minutes||c.counts.some(Boolean))))?1:Number(x['mark'+i])||0;return (op==='≥'?+v>=t:op==='≤'?+v<=t:+v<t)?1:-1}
+if(i in targets){if(x["answerb"+i])return +x["answerb"+i];let [m,,,op]=targets[i],v=x[m],t=limit(x,i);if(v==null||v==='')return i===12&&(x.w.length||x.clips?.slice(1).some(c=>c&&(c.minutes||c.counts.some(Boolean))))?1:Number(x['mark'+i])||0;return (op==='≥'?+v>=t:op==='≤'?+v<=t:+v<t)?1:-1}
 
 return Number(x['mark'+i])||0}
 function points(x,a=0,b=22){return names.slice(a,b).filter((_,j)=>state(x,a+j)===1).length}
@@ -387,8 +458,8 @@ function habit(i){
 let t=targets[i],auto=i===1||i===5||i===12&&r.w.length
 return '<div class="habit"><div>'+names[i]+(t?'<small>'+t[3]+' '+limit(r,i)+' '+t[2]+'</small>':'')+'</div>'+(t?entry(t[0],t[2]):'')+(auto||t?'<b id="s'+i+'"></b>':'<button aria-label="'+names[i]+' done" onclick="mark('+i+',1)" id="y'+i+'">✓</button><button aria-label="'+names[i]+' missed" onclick="mark('+i+',-1)" id="n'+i+'">×</button>')+noteBtn(i)+'</div>'}
 function paint(){energy();healthPanel();routineMeters();
-scoreBar()
-names.forEach((_,i)=>{if(moving[i<8?1:0])return;let v=state(r,i),el=document.getElementById('s'+i)
+scoreBar();paintDiscipline()
+names.forEach((_,i)=>{if(i>=8||moving[1])return;let v=state(r,i),el=document.getElementById('s'+i)
 if(el){el.textContent=i===1?r.p.length+'/5':i===5?(r.j?.length||0)+'/5':v===1?'✓':v?'×':'–';el.className=v===1?'yes':v?'no':''}
 else{document.getElementById('y'+i).className=v===1?'yes':'';document.getElementById('n'+i).className=v===-1?'no':''}})
 let first=Object.keys(db.days).map(Number).sort((a,b)=>a-b).find(i=>i<=d&&+db.days[i][0]>0)
@@ -659,6 +730,9 @@ function energy(){
  node.innerHTML='<div><small>Calorie balance</small><strong>'+(r[9]&&r[5]?Math.abs(diff)+' kcal '+(diff>0?'deficit':diff<0?'surplus':'balanced'):'—')+'</strong></div><div><small>7-day avg weight</small><strong>'+(weight.length?(weight.reduce((a,b)=>a+b,0)/weight.length).toFixed(1)+' kg':'—')+'</strong></div>'
 }
 function updateEntry(el,k){
+ if([1,12,15].includes(k)&&el.value!==''&&!Number.isInteger(+el.value)){el.value=r[k]??'';el.setCustomValidity('Enter a whole number');el.reportValidity();el.setCustomValidity('');return}
+ for(const [id,t] of Object.entries(targets))if(t[0]===k)delete r['answerb'+id]
+ if(el.value===''){for(const [id,t] of Object.entries(targets))if(t[0]===k){delete r['goal'+id];delete r['mark'+id]}if(k===4)delete r.liftGoal}
  if(el.value<0)el.value=0
  r[k]=el.value
  document.querySelectorAll('[data-sync="'+k+'"]').forEach(n=>{if(n!==el)n.value=el.value})
