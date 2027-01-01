@@ -303,3 +303,26 @@ html[data-shade=night] #app .moduleH section:not(.wallet,.ridge,.main16,.studioN
 .qtyD span{color:var(--soft);font-size:11px;overflow-wrap:anywhere;max-width:50%}
 .dNote{display:block;margin-top:7px;overflow-wrap:anywhere}
 #app .dHead .optionsD{font-size:12px;letter-spacing:1px;background:transparent;color:var(--soft);border:0;box-shadow:none}#app .dHead .optionsD:hover{background:var(--tint)}
+
+/* Keep panel editors mounted so linked fields keep updating while folded. */
+#app .dayGrid .cardH>h2{margin:0;gap:6px}
+#app .cardH button.foldH{display:flex;align-items:center;gap:10px;flex:1;min-width:0;min-height:44px;text-align:left;letter-spacing:inherit;font:inherit;color:inherit;background:none;border:none;box-shadow:none;padding:0;margin:0;overflow:visible;border-radius:10px}
+#app .foldH .panelBadge{flex:none}
+#app .foldH .caretH{margin-left:auto;transition:transform .26s ease;color:var(--soft)}
+#app .foldH small+.caretH{margin-left:0}
+#app .foldH[aria-expanded=false] .caretH{transform:rotate(-90deg)}
+#app .foldH:hover .caretH{color:var(--ink)}
+.foldBody{display:grid;grid-template-rows:1fr;opacity:1;transition:grid-template-rows .3s cubic-bezier(.3,.75,.25,1),opacity .22s}
+.foldBody[inert]{grid-template-rows:0fr;opacity:0}
+.foldBody>div{min-height:0;overflow:clip}
+.foldBody .panelContent{padding-top:16px}
+#app .sectionTitle{flex-wrap:wrap}
+@media(max-width:480px){
+ #app .sectionTitle{gap:6px}
+ #app .sectionTitle button{padding:9px 8px;font-size:12px;gap:4px}
+ #app .sectionTitle h2{font-size:19px}
+ #app .cardH button.foldH{gap:7px;font-size:16px}
+ #app .cardH h2 button.end{padding:6px 7px;font-size:11px}
+}
+@media(max-width:365px){#app .sectionTitle h2{width:100%}#app .sectionTitle button{flex:1}}
+html[data-motion=off] .foldBody,html[data-motion=off] #app .foldH .caretH{transition:none}

@@ -91,19 +91,35 @@ function panelTemplates(html){
  })
  return panels
 }
-function HabitPanel({panel,id}){
+const foldKey='hayat.daily.collapsed.v1'
+let folded=0
+try{folded=Number(localStorage.getItem(foldKey))&63}catch{}
+function HabitPanel({panel,id,closed,toggle}){
  const Icon=panelIcons[id]
  return <section data-panel={id} className={'cardH '+panel.cls}>
- <h2><span className="panelBadge"><Icon/></span>{panel.title}{id===1&&<button className="end" onClick={()=>goals()} title="Enter actual amounts, including 0. Tap ✎ for notes.">Targets</button>}{panel.detail&&<small>{panel.detail}</small>}</h2>
- <Raw cls="panelContent" html={panel.html}/>
+ <h2>
+ <button type="button" className="foldH" aria-expanded={!closed} aria-controls={'dailyBody'+id} onClick={toggle}>
+ <span className="panelBadge"><Icon/></span><span>{panel.title}</span>
+ {panel.detail&&<small>{panel.detail}</small>}<ChevronDown className="caretH"/>
+ </button>
+ {id===1&&!closed&&<button className="end" onClick={()=>goals()} title="Enter actual amounts, including 0. Tap ✎ for notes.">Targets</button>}
+ </h2>
+ <div id={'dailyBody'+id} className="foldBody" inert={closed} aria-hidden={closed}>
+ <div><Raw cls="panelContent" html={panel.html}/></div></div>
  </section>
 }
 function Daily({panels,state,serial}){
+ const [mask,setMask]=useState(folded)
+ const change=value=>{
+  folded=value
+  try{localStorage.setItem(foldKey,String(value))}catch{}
+  setMask(value)
+ }
  const [wide,setWide]=useState(()=>innerWidth>800)
  useEffect(()=>{let mq=matchMedia('(min-width:801px)'),f=()=>{if(mq.matches!==wide){setWide(mq.matches);requestAnimationFrame(()=>view(0))}};mq.addEventListener('change',f);return()=>mq.removeEventListener('change',f)},[wide])
  return <>
- <div className="sectionTitle"><h2>Daily routine</h2><Metrics state={state}/><button onClick={()=>editLayout()}><PanelsTopLeft/>Edit layout</button></div>
- <div className="dayGrid">{[0,1].map(col=><div key={col} hidden={!!col&&!wide}>{state.order.filter((_,i)=>wide?i%2===col:col===0).map(id=><HabitPanel key={serial+"-"+id} panel={panels[id]} id={id}/>)}</div>)}</div>
+ <div className="sectionTitle"><h2>Daily routine</h2><Metrics state={state}/><button className="foldAll" onClick={()=>change(mask===63?0:63)}>{mask===63?'Expand all':'Collapse all'}</button><button onClick={()=>editLayout()}><PanelsTopLeft/>Edit layout</button></div>
+ <div className="dayGrid">{[0,1].map(col=><div key={col} hidden={!!col&&!wide}>{state.order.filter((_,i)=>wide?i%2===col:col===0).map(id=><HabitPanel closed={!!(mask&(1<<id))} toggle={()=>change(mask^(1<<id))} key={serial+"-"+id} panel={panels[id]} id={id}/>)}</div>)}</div>
  </>
 }
 function PageTitle({state:s}){

@@ -465,6 +465,7 @@ function barData(i){
 function jumpGauge(j){
  if(j===3){workSpan=0;view(3);return}
  let node=document.querySelector(['[data-panel="0"]','.routinePanel','.health'][j])
+ node?.querySelector('.foldH[aria-expanded=false]')?.click()
  node?.scrollIntoView({behavior:db.still||matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'})
 }
 
